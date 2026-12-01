@@ -68,6 +68,36 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color
 footer a{color:var(--sea)}
 footer ul{padding-left:18px}
 .reset{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+:root{--land:light-dark(#f6e2d3,#3a2a45);--seabg:light-dark(#d4efee,#10303a);--coast:light-dark(#8a5a4a,#d2b3c4)}
+.ico{width:18px;height:18px;flex:none;margin-right:6px}
+.chip{display:inline-flex;align-items:center}
+.sh{display:flex;gap:14px;align-items:flex-start}.sh>div{flex:1}
+.ico.big{width:54px;height:54px;padding:11px;border-radius:16px;background:var(--hot);color:#fff;margin:2px 0 0;stroke-width:1.7}
+.grp{display:flex;align-items:center}.grp.big{font-size:16px;color:var(--ink);margin-top:18px}
+.it.hm{grid-template-columns:44px minmax(0,1fr) 64px}
+.mm{border:0;background:transparent;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--soft);font:700 11px/1.2 Archivo,system-ui,sans-serif;text-align:center;align-self:start;min-height:44px}
+.tmap{width:64px;height:91px;border-radius:10px;display:block;box-shadow:0 0 0 1px var(--line)}
+.sea{fill:var(--seabg)}.zn{fill:var(--land);stroke:var(--bg);stroke-width:2}.zn.on{fill:var(--hot)}
+.coast{fill:none;stroke:var(--coast);stroke-width:1.2}.mt{fill:none;stroke:var(--coast);stroke-width:2;stroke-linejoin:round}
+.lake{fill:var(--seabg);stroke:var(--coast);stroke-width:1}.city rect,.town{fill:var(--coast)}
+.marsh{stroke:var(--sea);stroke-width:1.6;stroke-linecap:round;opacity:.6}
+.pin path{fill:#1d0b1a;stroke:#fff;stroke-width:1.4}.pin circle{fill:#fff}
+.bmap{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:18px}.bmap .zn{cursor:pointer}
+.zl{font:700 11px Archivo,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--land);stroke-width:3px;pointer-events:none}
+.zl.on{fill:#fff;stroke:var(--hot)}
+.pl{font:600 8.5px Archivo,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--seabg);stroke-width:2.5px;pointer-events:none}
+.bigwrap{margin:6px 0 8px}.note{font-size:13px;color:var(--soft);margin:4px 0 14px}
+.zbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.zb{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:15px/1.3 Archivo,system-ui,sans-serif;display:grid;gap:2px;min-height:44px}
+.zb span{font-size:13px;color:var(--soft)}.zb small{font-weight:700;color:var(--hot);font-size:13px}
+.zb[aria-pressed=true]{border-color:var(--hot);background:var(--done)}
+.codes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.codes .code{margin:0;font-size:16px;letter-spacing:.05em}
+ul.d{margin:6px 0 0;padding-left:18px;font-size:15px}ul.d li{margin:4px 0}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(20,8,20,.55);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.sbox{background:var(--bg);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 18px 28px}
+.x{float:right;margin-left:10px}.sbody h3{font-size:20px;margin:6px 0 4px;line-height:1.25}.zl2{padding-left:18px;margin:6px 0}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
@@ -85,7 +115,7 @@ footer ul{padding-left:18px}
 <path d="M129 71 C120 64 110 65 103 70 C112 67 120 68 129 73Z M129 71 C135 62 146 61 153 65 C145 64 137 67 130 74Z M129 71 C138 74 144 80 146 88 C141 81 135 77 130 74Z M129 71 C124 77 120 84 119 92 C123 84 127 79 131 74Z"/></g>
 </svg>
 <div class="wrap">
-<div><h1>Carnet de Leonida</h1><p>Secrets, planques, trésors et priorités de GTA VI, regroupés et à cocher.</p><button class="upd" id="updb">Mis à jour le 25 nov.</button></div>
+<div><h1>Carnet de Leonida</h1><p>Secrets, planques, trésors et priorités de GTA VI, regroupés et à cocher.</p><button class="upd" id="updb">Mis à jour le 1er déc.</button></div>
 <div><div class="big"><b id="pct">0 %</b><span id="cnt">0 / 0 repérés</span></div><div class="bar"><i id="gbar"></i></div></div>
 </div>
 </header>
@@ -97,8 +127,12 @@ footer ul{padding-left:18px}
 <footer class="wrap">
 <p><b>Légende :</b> <span class="tag rat">Ratable</span> à faire avant un point de non-retour · <span class="tag com">Communauté</span> trouvé par des joueurs, pas encore confirmé par les grands guides · <span class="tag ue">Ultimate</span> réservé à l'édition Ultimate. Les noms de lieux, missions et objets sont en VO (anglais), comme dans les guides.</p>
 <p>Ta progression est enregistrée dans ce navigateur, sur ce téléphone uniquement.</p>
-<p><b>Sources</b> (infos recoupées au 25/11/2026, les guides sont encore en cours de rédaction) :</p>
+<p><b>Sources</b> (infos recoupées au 01/12/2026, les guides sont encore en cours de rédaction) :</p>
 <ul>
+<li><a href="https://gtascoop.com/guides/gta-6-easter-eggs-and-secrets/">GTA Scoop — codes et énigmes</a></li>
+<li><a href="https://gtaside.com/tips/gta6/easter-eggs/">GTA Side — easter eggs et secrets</a></li>
+<li><a href="https://screenrant.com/gta-6-best-easter-eggs/">Screen Rant — meilleurs easter eggs</a></li>
+<li><a href="https://www.keengamer.com/articles/news/gta-6-players-discover-hidden-undead-nightmare-easter-egg/">KeenGamer — peinture d'Undead Nightmare</a></li>
 <li><a href="https://www.pushsquare.com/guides/gta-6-vice-city-easter-egg-walkthrough">Push Square — portail Vice City pas à pas</a></li>
 <li><a href="https://www.pushsquare.com/guides/gta-6-unique-playlist-locations">Push Square — playlists uniques</a></li>
 <li><a href="https://www.pushsquare.com/guides/gta-6-wymans-classic-car-locations">Push Square — voitures de Wyman</a></li>
@@ -121,183 +155,221 @@ footer ul{padding-left:18px}
 </ul>
 <div class="reset" id="reset"><button class="tg" id="rs">Tout décocher</button></div>
 </footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="landc"><path d="M20 14H220L222 60 214 120 206 175 200 225 192 262 176 286 150 296 124 286 104 262 88 228 70 190 50 150 32 110 22 70Z"/></clipPath></defs></svg>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-label="Carte de la fiche"><div class="sbox"><button class="tg x">Fermer</button><div class="sbody"></div></div></div>
 <script>
 {
 const S=[
 {id:"prio",n:"Priorités",t:"À faire en premier",p:"Le début de partie à Key Lento cache plusieurs choses impossibles à rattraper. Coche au fur et à mesure.",i:[
-["Réparer la maison de Jason","Peach Palm Dr, Key Lento","5 réparations, repérables à l'icône pinceau : les marches (planches au pied de l'escalier, près de la voiture), le toit qui fuit (échelle à côté de la porte d'entrée), la rambarde (coin muscu dehors, entre le rack et l'échelle), le mur de la chambre, puis la peinture de ce mur. Améliore la relation Jason–Lucia. À finir avant que Lucia sorte de prison.","rat,Chap. 1"],
-["Ramasser tout ce qui traîne chez Jason","Maison de Jason","Panier de basket près de sa place de parking · livre Orca (table sous la fenêtre derrière la cuisine) · Lethal by Design (table ronde à côté) · magazine Body Copy (balcon, près du coin muscu) · Ashes of Glory (meuble à côté du lit) · magazine Off the Hook (atelier sous la maison). Avant la fin du chapitre 1.","rat,Chap. 1"],
-["Méditer avec Lucia chez Jason","Maison de Jason","Lucia te le propose après la mission « Down to Earth ». Compte parmi les méditations du 100 %. Avant la fin du chapitre 1.","rat,Chap. 1"],
-["Récupérer les véhicules Ultimate de la planque","Sous la maison de Jason","Dinka Enduro sous la maison, kayak Crest en bas de la rampe vers l'eau. Pour la livrée Retro : emmène la Vapid Ganado de Jason dans un Mod Shop > Pro Builds > Full Kits. Seulement au chapitre 1.","rat,ue,Chap. 1"],
-["Cacher ton cash sous le plancher","Chambre de Jason","Tant que tu n'as pas de compte en banque (mission Buck Me, 1 à 2 h de jeu), dépose ton argent sous les lattes mobiles. Elles cachent aussi des photos sur le passé de Jason.","Chap. 1"],
-["Vider la boîte aux lettres","Devant chez Jason","Les premiers petits boulots sont payés en liquide dans la boîte aux lettres. Pense aussi à ramasser les 150 $ laissés par Brian.","Chap. 1"],
-["Prendre le sniper SM-69 gratuit","Tour radio près de la maison de Jason","Un fusil de précision offert très tôt, il suffit de grimper.","Chap. 1"],
-["Acheter un silencieux","Ammu-Nation de Key Lento","Pas cher au début et ça réduit fortement la réaction de la police pendant les braquages.","Chap. 1"],
-["Nourrir Dolores, le serpent de Jason","Maison de Jason","La regarder manger sa souris donne un petit bonus de Focus.","Chap. 1"],
-["Finir Key Lento avant de partir","Key Lento","Plongée aux trésors, pêche et services pour la voisine Shirley sont plus simples avant de quitter les Keys (le retour prend ensuite ~10 min de route).","Chap. 1"],
-["Prologue : ne pas s'acharner","Prologue (Lucia)","La course-poursuite est impossible à gagner, tu retournes en prison quoi qu'il arrive.",""],
-["Jouer « Gone Fishing » en douceur","Mission","Neutralisations furtives et tirs non mortels : ça façonne ton profil criminel dès le départ. La finir débloque le trophée Just Like Paradise.","Chap. 1"],
-["Prendre une arme longue dans « Gear Up »","Ammu-Nation","Un fusil à pompe ou un fusil tactique est le bon choix de départ.","Chap. 1"],
-["Sauvegarder à la main avant les grosses missions","Menu pause","Pas de rejouabilité des missions ni de médailles : chaque mission se joue une seule fois.",""],
-["Jouer à Tenebrae Lux tant qu'il est là","Console JoySystem","Débloquée par la mission « Feng Shui ». Indisponible pendant le chapitre 2, elle revient au chapitre 3.","Chap. 1"],
+["Réparer la maison de Jason", "Peach Palm Dr, Key Lento", "5 réparations, repérables à l'icône pinceau : les marches (planches au pied de l'escalier, près de la voiture), le toit qui fuit (échelle à côté de la porte d'entrée), la rambarde (coin muscu dehors, entre le rack et l'échelle), le mur de la chambre, puis la peinture de ce mur. Améliore la relation Jason–Lucia. À finir avant que Lucia sorte de prison.", "rat,Chap. 1"],
+["Ramasser tout ce qui traîne chez Jason", "Maison de Jason", "Panier de basket près de sa place de parking · livre Orca (table sous la fenêtre derrière la cuisine) · Lethal by Design (table ronde à côté) · magazine Body Copy (balcon, près du coin muscu) · Ashes of Glory (meuble à côté du lit) · magazine Off the Hook (atelier sous la maison). Avant la fin du chapitre 1.", "rat,Chap. 1"],
+["Méditer avec Lucia chez Jason", "Maison de Jason", "Lucia te le propose après la mission « Down to Earth ». Compte parmi les méditations du 100 %. Avant la fin du chapitre 1.", "rat,Chap. 1"],
+["Récupérer les véhicules Ultimate de la planque", "Sous la maison de Jason", "Dinka Enduro sous la maison, kayak Crest en bas de la rampe vers l'eau. Pour la livrée Retro : emmène la Vapid Ganado de Jason dans un Mod Shop > Pro Builds > Full Kits. Seulement au chapitre 1.", "rat,ue,Chap. 1"],
+["Cacher ton cash sous le plancher", "Chambre de Jason", "Tant que tu n'as pas de compte en banque (mission Buck Me, 1 à 2 h de jeu), dépose ton argent sous les lattes mobiles. Elles cachent aussi des photos sur le passé de Jason. Une réserve de 5 000 $ s'y trouve et reste récupérable même après l'incendie de la maison.", "maj,Chap. 1"],
+["Vider la boîte aux lettres", "Devant chez Jason", "Les premiers petits boulots sont payés en liquide dans la boîte aux lettres. Pense aussi à ramasser les 150 $ laissés par Brian.", "Chap. 1"],
+["Prendre le sniper SM-69 gratuit", "Tour radio près de la maison de Jason", "Un fusil de précision offert très tôt, il suffit de grimper.", "Chap. 1"],
+["Acheter un silencieux", "Ammu-Nation de Key Lento", "Pas cher au début et ça réduit fortement la réaction de la police pendant les braquages.", "Chap. 1"],
+["Nourrir Dolores, le serpent de Jason", "Maison de Jason", "La regarder manger sa souris donne un petit bonus de Focus.", "Chap. 1"],
+["Finir Key Lento avant de partir", "Key Lento", "Plongée aux trésors, pêche et services pour la voisine Shirley sont plus simples avant de quitter les Keys (le retour prend ensuite ~10 min de route).", "Chap. 1"],
+["Prologue : ne pas s'acharner", "Prologue (Lucia)", "La course-poursuite est impossible à gagner, tu retournes en prison quoi qu'il arrive.", ""],
+["Jouer « Gone Fishing » en douceur", "Mission", "Neutralisations furtives et tirs non mortels : ça façonne ton profil criminel dès le départ. La finir débloque le trophée Just Like Paradise.", "Chap. 1"],
+["Prendre une arme longue dans « Gear Up »", "Ammu-Nation", "Un fusil à pompe ou un fusil tactique est le bon choix de départ.", "Chap. 1"],
+["Sauvegarder à la main avant les grosses missions", "Menu pause", "Pas de rejouabilité des missions ni de médailles : chaque mission se joue une seule fois.", ""],
+["Jouer à Tenebrae Lux tant qu'il est là", "Console JoySystem", "Débloquée par la mission « Feng Shui ». Indisponible pendant le chapitre 2, elle revient au chapitre 3.", "Chap. 1"],
 ["Scanner chaque véhicule croisé","Appli WAiNK","Il en faut 200 sur 277 pour le 100 %, bateaux et avions compris. Le scan montre aussi sécurité, traceur, prix de revente et d'immatriculation.",""]]},
+{id:"codes",n:"Énigmes",t:"Énigmes à codes",p:"Garages secrets, bunkers et coffres : les codes trouvés par les joueurs. Les codes encadrés sont à taper sur place.",i:[
+["Le bunker du président", "Départ : plaque aux anciens combattants, Vice City", "Suis la plaque des Friends of Freedom jusqu'à un appartement de Little Cuba, puis les indices jusqu'au site secret · porte du bunker sur une île au nord de Waning Sands : 010317 · coffre du président : 2975 (pistolet unique) · trappe au sud de l'Ammu-Nation de North Mariana County : 085355 (fusil Cold War 556 et un tank Hauners Ridgway à garder) · dans le site, pavé 090607, connexion « President Russo 0612 », choisis « Break the Cycle » et élimine Russo : bonus de Focus permanent et pistolet Brainwasher 1922.", "new", ["010317", "2975", "085355", "090607"]],
+["Le garage de Vanessa (Growler rose)", "Appartement de Bayside, chapitre 3", "Mot de passe de l'ordinateur : Muffins, Queen, 15 (photo du chien, dessin du chien couronné, mot « Class of '15 »). Les messages donnent le code du garage de Del Rio Boulevard, au sud de La Perle, en face de Twa Ponya Tattoo : à l'intérieur, la Pfister Growler rose de Vanessa. À faire avant de quitter l'appartement pour Ocean Beach.", "new,rat,Chap. 3", ["Muffins Queen 15", "92665"]],
+["Le garage du verger (Applesauce Bobcat)", "Red Apple Orchard, à l'ouest de Manifest Canyon (Kelly County)", "Le code vient du magazine ManlyGaze (n° 36, juillet 1982) dans le grenier de la grange. Grimpe sur le tracteur bleu et passe par l'ouverture verte : le garage cache le pick-up Declasse Applesauce Bobcat, unique.", "new", ["360782"]],
+["L'avant-poste de Pelican Valley", "Pelican Valley (Mariana County)", "Enclenche le disjoncteur sur le mur extérieur du bâtiment principal · mot de passe du PC : CLEAVES (écrit au sol de l'arrière-salle) · dans le petit bâtiment, le spécimen 0036 est marqué réussi : double-le, 0072 ouvre le grand coffre près du bureau (cash et note) · la note donne 0212 pour le hangar à bateau : un corps, du cash et le SMG Crabshack VF5 · le crabe mutant attaque quand tu quittes l'ordinateur.", "new", ["CLEAVES", "0072", "0212"]],
+["Le garage de Nancy", "Antenne relais de Manifest Canyon", "Dors deux ou trois fois et reviens quelques jours plus tard : l'écran de la cabane affiche le code. Il ouvre le garage de Nancy, sur la rive au nord-est de Grayson : un Nancy's Crawler gratuit.", "new", ["6156"]],
+["La cabane de Lake Tallaloko", "Rive ouest de Lake Tallaloko (Lummox County)", "Lis les e-mails de Zanda Burg et Marcus Fielding, puis scanne avec WAiNK les quatre symboles de chevaux (une statue à quatre chevaux est aussi signalée près de Manifest Canyon) : ils donnent le code. À l'intérieur : une cassette de 67 200 $ et le Tallaloko Knife. Le coffre de l'installation Burg engloutie s'ouvre avec 880585.", "new", ["7304", "880585"]],
+["Le garage d'Andrew Node", "Starfish Island, Vice City", "Garage de la planque : une Truffade Thrax unique, sans traceur (70 000 $ pour l'immatriculer).", "new", ["8554013"]],
+["L'hôtel hanté Marbelle", "Sud de Crosstown, Vice City", "Hommage à Silent Hill. Entre par l'arrière et monte l'escalier. Une vieille note sur le toit donne le code du coffre : montre Crowex et cash.", "new", ["955214"]],
+["Les 5 fresques de 1010", "Vice City", "Fresques de l'artiste 1010 : deux à Downtown, une à Rockridge, une à Ocean Beach, une à Crosstown. Place-toi sur la marque et photographie chacune avec l'appareil photo du téléphone (pas WAiNK). Après la 5e, une photo-indice mène à Southside Storage, à la pointe sud de Salton : tape 1010 pour une '95 Grotti Cheetah à la peinture unique. Pas obligatoire pour le 100 %.", "new", ["1010"]],
+["La tour de guet de Mount Kalaga", "Mount Kalaga National Park (Lummox County)", "Grimpe la tour : un post-it dans la cabane du haut donne le code du cabanon. Dedans, un carnet avec le croquis d'une grande silhouette. Pas encore de récompense ni de suite connues.", "new,com", ["69185"]],
+["Le bunker de Frampton Island", "Nord-est de Lummox County, en bateau ou en hélico", "Un escalier mène à une canalisation d'égout, liée à une théorie de clones encore à l'étude.", "new,com", ["3612"]]]},
 {id:"secrets",n:"Planques & secrets",t:"Planques et lieux secrets",p:"Les découvertes qui font parler depuis la sortie. Celles marquées Communauté viennent de joueurs et peuvent varier.",i:[
-["Le garage du complotiste","Belville, Leonard County","La maison vue dans une photo cachée de San Andreas Definitive Edition existe vraiment. Entre dans le garage : un homme y est persuadé de vivre dans un jeu vidéo (PNJ identiques, portes vides, frontières infranchissables) et parle de « J » et « L ».",""],
-["Le grand prix des panneaux Peewees","4 panneaux dans 4 comtés","Scanne avec WAiNK : Balsero (Vice-Dale, au NO de Randy's Leonida Auto World, sur US-10) · nord de Grassrivers (Mariana, le long de l'US-82) · Waning Sands (Leonard, SR-27, au sud de One-Eyed Willie's) · ouest du Mount Kalaga National Park (Lummox, US-628). Les lettres cachées par les poulets noirs donnent BELVILLE : va au Peewees de Belville, parle au gérant > « Collect Prize ». Récompense : t-shirt et casquette.",""],
-["Sauver l'alien (suite de l'enlèvement)", "Vaisseau, puis installation de recherche du sud de Leonida", "Après l'enlèvement, dors jusqu'à te réveiller dans une salle blanche du vaisseau. Passe discrètement la salle des œufs, regarde la maquette du système solaire (elle désigne un lieu de Leonida), aligne tous les voyants du panneau de contrôle, puis place une bouteille de lait dans la machine. À l'installation de recherche, tape le code 2314 et refais la même énigme : tu obtiens un alien vivant. Sors-le, son vaisseau vient le chercher. Récompense d'après les joueurs : bonus permanent de santé, d'endurance et de Focus.", "maj"],
-["Enlèvement par une soucoupe", "Route de campagne à l'est de Port Gellhorn, près du Starlet Motel (Kelly County)", "À partir du chapitre 2, vers 2 h du matin : une voiture abandonnée, portes ouvertes, phares allumés et alarme hurlante. Suis la piste dans les bois et libère la femme qui flotte dans un rayon de lumière. Elle te demande de ramener sa voiture : sur le retour, l'OVNI t'intercepte et tu te réveilles 3 jours plus tard. Trophée caché « The Truth Is Out There ». Si la voiture n'est pas là, réessaie une autre nuit.", "maj,Chap. 2"],
-["Le nid d'œufs de Pâques", "Plus haute tour radio, South Vice-Dale County", "Environ 7 min d'escalade (passe d'abord la clôture). Prends un œuf dans le nid et lance-le avec la jauge de puissance au maximum : cinématique secrète, l'œuf s'écrase sur un pare-brise. Le sommet sert aussi de départ de saut BASE, plus rapide pour redescendre.", "maj"],
-["Le streamer perché","Sommet d'une autre grande tour radio","Parle-lui une fois en haut, il évoque « Kelly Explores ».","com"],
-["Tank et jet de la base militaire", "Mile Zero Air Station", "Accessible dès la fin de « Gone Fishing », en voiture. Attends-toi à une vraie résistance, emporte de bonnes armes. Voler le tank débloque le trophée caché Challenging Tank, mais il a un traceur militaire : la police sait toujours où tu es. Des joueurs signalent aussi une rampe latérale pour sauter dans la base avec un véhicule rapide.", "maj"],
-["Le monument et les cercles de pierres", "Manifest Canyon (Kelly County) et sommet du Mount Kalaga", "Près du Monument of Leonidan Supremacy, la manette vibre et émet des bips façon morse. Des cercles de pierres se trouvent au sommet du Mount Kalaga. Mystère pas encore résolu.", "maj,com"],
-["La météorite fumante","Zone montagneuse du nord","Approche du cratère pour ramasser la météorite, puis revends-la au prêteur sur gages ou en ligne dans le jeu.","com"],
-["Le Skunk Ape (Bigfoot local)", "Gullet Marsh, au sud de Gambit Bay (Grassrivers)", "Trouve un prospectus (dès le chapitre 1, il y en a un au Skeeter's Bar de Hamlet) et appelle Kirk pour lancer « Search for the Skunk Ape ». La nuit uniquement : la bête mange une carcasse de cerf sur un chemin de gravier. Suis-la jusqu'à un sanctuaire-totem dont les vapeurs t'endorment. Récompense : un reportage Weazel News sur la télé de chez Jason.", "maj"],
-["L'appartement de Dexter", "Washington Island, près de Top Fun Drones (Vice Beach)", "L'appartement ne s'ouvre pas : monte sur le toit pour trouver une caisse à outils « kit du tueur » (seringue, couteau, scotch, corde). Le bateau façon « Slice of Life » est amarré à la jetée. Une pièce tapissée de plastique est aussi signalée dans le sud de Key Lento.", "maj"],
-["Cool Dog, le chien en jet-ski", "En pleine mer, par ex. Gambit Bay", "Va loin au large, saute à l'eau et attends les aboiements. Reste avec lui jusqu'à une île isolée pleine de chiens et de jouets : il déterre un portefeuille de 1 218 $, et des lunettes de soleil t'attendent dans une boîte près d'un bateau retourné. Un 2e jet-ski te ramène.", "maj"],
-["Le crabe mutant géant", "Station de recherche / maison de Gullet Marsh", "Rétablis le courant au boîtier à fusibles dehors, lis le journal de recherche sur l'ordinateur, puis détourne le regard de l'écran : un crabe géant attaque, avec sa propre cinématique.", "maj"],
-["Le mystère du Chiliad","Camion qui circule ou stationne","Approche-toi pour lire les messages ; le QR code se scanne avec un vrai téléphone.","com"],
-["Le journal de l'attaque alien","Cabane de la région de Grass Rivers","Un journal de GTA 5 avec un gros titre sur une attaque extraterrestre.","com"],
-["Le chapeau d'Arthur Morgan", "Vide-greniers et marché aux puces", "Repère les ballons accrochés le long des rues. Un chapeau de cowboy à 5 $, avec la même corde nouée que celui d'Arthur. Une fois acheté, il reste dans ta garde-robe.", "maj"],
-["Trouver les pièces cachées","Partout","Dans une boutique, avance vers les portes du fond : la minimap révèle pièce cachée, escalier ou porte fermée. Sur la carte, les bâtiments bleu foncé ont un intérieur, les bleu clair sont du décor.",""],
-["Lire les codes de coffre en mode Focus","Partout","Clique les deux sticks : ennemis en rouge, objets en jaune, cash en vert. Sert à repérer les notes avec les codes de coffre. Porte blanche = entrée possible, rouge = alarme.",""],
-["Le portail vers le Vice City de 2002", "Départ : Badger R&D Tower, Key Lento", "Monte tout en haut de la tour (escalier puis échelles), mets le levier du boîtier électrique sur ON, puis appuie sur le bouton de l'appareil en face : un son de Vice City retentit. Ensuite, les 12 sous-stations LPL dans cet ordre, sans voyage rapide (certaines sont gardées) : 1. Downtown Vice City, bâtiment « L », machine Press D · 2. Balsero, porte « iF », Press D · 3. Key Lento, porte « Ei », Press • · 4. Penmarch Isle (Washington Beach), cabane « S », Press A · 5. Crosstown, mur « P », levier Press • · 6. Port Gellhorn, bâtiment « A », levier Press A · 7. Hamlet, bâtiment « Ss », Press A · 8. Gloriana Key, bâtiment « iN », Press A · 9. Hamlet, bâtiment « G », levier Press • à l'arrière · 10. Sud de Port Gellhorn, « Me », levier Press W · 11. Hamlet, petit bâtiment « B », levier Press D · 12. North Mariana County, petit bâtiment « Y », levier Press W. Tu reçois le SMS « U-235 REACTOR 19-06 » : va au réacteur 2 de la centrale T.H. (Turtle Head), à l'est de Hamlet, entre 19 h et 6 h (zone très gardée), et tire le levier à côté du portail. Récompenses : la chemise hawaïenne bleue de Tommy Vercetti et la moto « American Glory ». Immatricule la moto ou gare-la dans un garage pour la garder.", "new"],
-["Les casquettes J et L façon Mario", "Ruines de Lummox County (nord de Leonida)", "Fume un bang, grimpe les ruines et entre dans le panache de fumée. Tu débloques une casquette rouge « J » pour Jason et une verte « L » pour Lucia.", "new,com"],
-["L'ascenseur hanté du Haymarket Hotel", "Vice Beach, à l'ouest d'Ocean Beach", "Après minuit (vu vers 4 h, pas à 20 h). Dans le hall, l'ascenseur de gauche est « hors service », avec un ballon rouge à côté. Prends celui de droite, rempli de ballons, et monte : quand la lumière clignote, un clown ensanglanté surgit avec une machette, puis disparaît. Faisable à tout moment du jeu.", "new"],
-["La radio secrète The Vault", "The Vault, NW 7th St, Downtown Vice City", "Au sud du Jack of Hearts, à l'ouest du NINE1NINE. Monte l'escalier et scanne avec WAiNK (maintenir Haut, puis R1) l'affiche The Vault au masque à gaz. Pour l'écouter : maintiens Gauche sur n'importe quelle radio et choisis The Vault (house underground, techno, électro).", "new"],
-["Les touristes disparus de Port Gellhorn", "Starlet Motel, chapitre 2", "Regarde les avis de disparition à gauche de Linda, la gérante, puis appelle la Kelly County Tip Line (Contacts > All Contacts). Le bunker couvert de végétation est en face de Burnout Scooters, à droite du garage de Moses : entre par le passage entre les deux barils rouges et photographie les cadres des 3 casiers. Corps à trouver : mobil-home bleu sous le château d'eau (plancher cassé à droite), coffre de la voiture rose à la casse près du Pay 'N' Spray, voiture immergée au bord d'un petit plan d'eau au sud-ouest. Après le rappel, retourne au bunker : vas-y seul pour améliorer la relation Jason–Lucia.", "new,Chap. 2"],
-["La planque des Exotic Animals", "Magasin d'alcool de Key Lento", "Après la demande de rhum de Shirley, reviens enquêter sur les bruits de l'arrière-boutique, escalade la clôture à côté, élimine les gardes et parle au perroquet. Butin : 1 300 $ dans la grille près du générateur, 900 $ dans le coffre, 100 $ dans la caisse.", "new,Chap. 1"],
-["L'entrepôt de South Vice-Dale", "Au sud de Hamlet, à ~3 miles de chez Jason", "La meilleure planque du début, ~13 000 $ en cash et marchandise. Lunettes dans la caisse jaune dehors ; à l'intérieur, SMG Type 9 (à droite de l'entrée) et fusil Duke 556, sac de billets marqués, cocaïne dans le van à nounours et sur les bureaux, pistolet Kalinga 50, 100 $ en caisse, et le coffre avec une carte Leroy Rook (~6 000 $ chez le prêteur sur gages). Ouvre le rideau arrière : un 2e van plein de cocaïne.", "new"],
-["Le motel délabré au tigre", "Au sud de Hamlet", "Suis les cris : un homme rampe dehors, un tigre en attaque un autre à l'intérieur. Butin : plus de 1 000 $ dans le coffre, ~640 $ de cocaïne, et le sniper Kingfisher's Laird 350 dans une mallette.", "new"],
-["L'entrepôt industriel aux cris", "Au sud de Hamlet, près de l'autoroute", "Pas d'icône sur la carte : guide-toi aux cris. Fouille les pièces : fusil à pompe Marabunta Grande Hobo dans une mallette, du cash sur une table et dans une caisse à outils jaune.", "new"],
-["La mixtape The Sniper of La Perle", "4 affiches à scanner avec WAiNK", "Aunt Zola's (NW 11th St, La Perle) : sur le panneau à gauche de l'entrée · Twa Ponya Tattoo (Del Rio Blvd, La Perle) : sur la table juste à droite · Drip Drops (Del Rio Blvd, La Perle) : sur le comptoir derrière l'écran du vendeur · Jack of Hearts (Mirimar Dr, Crosstown) : à l'étage, 1re porte à gauche du couloir des studios, mur du fond près de la flightcase au ventilateur. Tu débloques une mixtape de 40 min : Gauche > On Demand > podcasts. Avec The Vault, ça valide les 2 playlists uniques du 100 %.", "new"]]},
+["Le garage du complotiste", "Belville, Leonard County", "La maison vue dans une photo cachée de San Andreas Definitive Edition existe vraiment. Entre dans le garage : un homme y est persuadé de vivre dans un jeu vidéo (PNJ identiques, portes vides, frontières infranchissables) et parle de « J » et « L ».", ""],
+["Le grand prix des panneaux Peewees", "4 panneaux dans 4 comtés", "Scanne avec WAiNK : Balsero (Vice-Dale, au NO de Randy's Leonida Auto World, sur US-10) · nord de Grassrivers (Mariana, le long de l'US-82) · Waning Sands (Leonard, SR-27, au sud de One-Eyed Willie's) · ouest du Mount Kalaga National Park (Lummox, US-628). Les lettres cachées par les poulets noirs donnent BELVILLE : va au Peewees de Belville, parle au gérant > « Collect Prize ». Récompense : t-shirt et casquette.", ""],
+["Sauver l'alien (suite de l'enlèvement)", "Vaisseau, puis installation de recherche du sud de Leonida", "Après l'enlèvement, dors jusqu'à te réveiller dans une salle blanche du vaisseau. Passe discrètement la salle des œufs, regarde la maquette du système solaire (elle désigne un lieu de Leonida), aligne tous les voyants du panneau de contrôle, puis place une bouteille de lait dans la machine. À l'installation de recherche, tape le code 2314 et refais la même énigme : tu obtiens un alien vivant. Sors-le, son vaisseau vient le chercher. Récompense d'après les joueurs : bonus permanent de santé, d'endurance et de Focus.", ""],
+["Enlèvement par une soucoupe", "Route de campagne à l'est de Port Gellhorn, près du Starlet Motel (Kelly County)", "À partir du chapitre 2, vers 2 h du matin : une voiture abandonnée, portes ouvertes, phares allumés et alarme hurlante. Suis la piste dans les bois et libère la femme qui flotte dans un rayon de lumière. Elle te demande de ramener sa voiture : sur le retour, l'OVNI t'intercepte et tu te réveilles 3 jours plus tard. Trophée caché « The Truth Is Out There ». Si la voiture n'est pas là, réessaie une autre nuit.", "Chap. 2"],
+["Le nid d'œufs de Pâques", "Plus haute tour radio, South Vice-Dale County", "Environ 7 min d'escalade (passe d'abord la clôture). Prends un œuf dans le nid et lance-le avec la jauge de puissance au maximum : cinématique secrète, l'œuf s'écrase sur un pare-brise. Le sommet sert aussi de départ de saut BASE, plus rapide pour redescendre.", ""],
+["Le streamer perché", "Sommet d'une autre grande tour radio", "Parle-lui une fois en haut, il évoque « Kelly Explores ».", "com"],
+["Tank et jet de la base militaire", "Mile Zero Air Station, extrême sud-ouest (Mariana County)", "Accessible dès la fin de « Gone Fishing ». Entre en sautant la butte de terre de l'entrée sud-est. Attends-toi à une vraie résistance. Voler un tank donne une recherche et le trophée caché Challenging Tank ; il a un traceur militaire, la police sait toujours où tu es. Pour un tank à garder, vois le bunker du président (Énigmes).", "maj"],
+["Le monument et les cercles de pierres", "Manifest Canyon (Kelly County) et sommet du Mount Kalaga", "Près du Monument of Leonidan Supremacy, la manette vibre et émet des bips façon morse. Des cercles de pierres se trouvent au sommet du Mount Kalaga. Mystère pas encore résolu.", "com"],
+["La météorite fumante", "Zone montagneuse du nord", "Approche du cratère pour ramasser la météorite, puis revends-la au prêteur sur gages ou en ligne dans le jeu.", "com"],
+["Le Skunk Ape (Bigfoot local)", "Gullet Marsh, au sud de Gambit Bay (Grassrivers)", "Trouve un prospectus (dès le chapitre 1, il y en a un au Skeeter's Bar de Hamlet) et appelle Kirk pour lancer « Search for the Skunk Ape ». La nuit uniquement : la bête mange une carcasse de cerf sur un chemin de gravier. Suis-la jusqu'à un sanctuaire-totem dont les vapeurs t'endorment. Récompense : un reportage Weazel News sur la télé de chez Jason.", ""],
+["L'appartement de Dexter", "Washington Island, près de Top Fun Drones (Vice Beach)", "L'appartement ne s'ouvre pas : monte sur le toit pour trouver une caisse à outils « kit du tueur » (seringue, couteau, scotch, corde). Le bateau façon « Slice of Life » est amarré à la jetée. Une pièce tapissée de plastique est aussi signalée dans le sud de Key Lento.", ""],
+["Cool Dog, le chien en jet-ski", "En pleine mer, par ex. Gambit Bay", "Va loin au large, saute à l'eau et attends les aboiements. Reste avec lui jusqu'à une île isolée pleine de chiens et de jouets : il déterre un portefeuille de 1 218 $, et des lunettes de soleil t'attendent dans une boîte près d'un bateau retourné. Un 2e jet-ski te ramène.", ""],
+["Le crabe mutant géant", "Station de recherche / maison de Gullet Marsh", "Rétablis le courant au boîtier à fusibles dehors, lis le journal de recherche sur l'ordinateur, puis détourne le regard de l'écran : un crabe géant attaque, avec sa propre cinématique.", ""],
+["Le mystère du Chiliad", "Camion qui circule ou stationne", "Approche-toi pour lire les messages ; le QR code se scanne avec un vrai téléphone.", "com"],
+["Le journal de l'attaque alien", "Cabane de la région de Grass Rivers", "Un journal de GTA 5 avec un gros titre sur une attaque extraterrestre.", "com"],
+["Le chapeau d'Arthur Morgan", "Vide-greniers, notamment à Port Gellhorn", "Repère les ballons accrochés le long des rues. Un chapeau de cowboy avec la même corde nouée que celui d'Arthur (5 $ ou 35 $ selon les sources). Bonus : au mini-golf western près de Waning Sands, un petit cowboy façon Arthur chevauche un chihuahua.", "maj"],
+["Trouver les pièces cachées", "Partout", "Dans une boutique, avance vers les portes du fond : la minimap révèle pièce cachée, escalier ou porte fermée. Sur la carte, les bâtiments bleu foncé ont un intérieur, les bleu clair sont du décor.", ""],
+["Lire les codes de coffre en mode Focus", "Partout", "Clique les deux sticks : ennemis en rouge, objets en jaune, cash en vert. Sert à repérer les notes avec les codes de coffre. Porte blanche = entrée possible, rouge = alarme.", ""],
+["Le portail vers le Vice City de 2002", "Départ : Badger R&D Tower, Key Lento", "Monte tout en haut de la tour (escalier puis échelles), mets le levier du boîtier électrique sur ON, puis appuie sur le bouton de l'appareil en face : un son de Vice City retentit. Ensuite, les 12 sous-stations LPL dans cet ordre, sans voyage rapide (certaines sont gardées) : 1. Downtown Vice City, bâtiment « L », machine Press D · 2. Balsero, porte « iF », Press D · 3. Key Lento, porte « Ei », Press • · 4. Penmarch Isle (Washington Beach), cabane « S », Press A · 5. Crosstown, mur « P », levier Press • · 6. Port Gellhorn, bâtiment « A », levier Press A · 7. Hamlet, bâtiment « Ss », Press A · 8. Gloriana Key, bâtiment « iN », Press A · 9. Hamlet, bâtiment « G », levier Press • à l'arrière · 10. Sud de Port Gellhorn, « Me », levier Press W · 11. Hamlet, petit bâtiment « B », levier Press D · 12. North Mariana County, petit bâtiment « Y », levier Press W. Tu reçois le SMS « U-235 REACTOR 19-06 » : va au réacteur 2 de la centrale T.H. (Turtle Head), à l'est de Hamlet, entre 19 h et 6 h (zone très gardée), et tire le levier à côté du portail. Récompenses : la chemise hawaïenne bleue de Tommy Vercetti et la moto « American Glory ». Immatricule la moto ou gare-la dans un garage pour la garder.", ""],
+["Les casquettes J et L façon Mario", "Ruines de la Lawton Co. Paper Mill, près de Moreau (Lummox County)", "Dans les ruines, fume l'objet posé sur la bâche (un bang) : un bloc flottant apparaît. Tire dessus ou saute dedans : une casquette rouge « J » pour Jason et une verte « L » pour Lucia.", "maj"],
+["L'ascenseur hanté du Haymarket Hotel", "Vice Beach, à l'ouest d'Ocean Beach", "Après minuit (vu vers 4 h, pas à 20 h). Dans le hall, l'ascenseur de gauche est « hors service », avec un ballon rouge à côté. Prends celui de droite, rempli de ballons, et monte : quand la lumière clignote, un clown ensanglanté surgit avec une machette, puis disparaît. Faisable à tout moment du jeu.", ""],
+["La radio secrète The Vault", "The Vault, NW 7th St, Downtown Vice City", "Au sud du Jack of Hearts, à l'ouest du NINE1NINE. Monte l'escalier et scanne avec WAiNK (maintenir Haut, puis R1) l'affiche The Vault au masque à gaz. Pour l'écouter : maintiens Gauche sur n'importe quelle radio et choisis The Vault (house underground, techno, électro).", ""],
+["Les touristes disparus de Port Gellhorn", "Starlet Motel, chapitre 2", "Regarde les avis de disparition à gauche de Linda, la gérante, puis appelle la Kelly County Tip Line (Contacts > All Contacts). Le bunker couvert de végétation est en face de Burnout Scooters, à droite du garage de Moses : entre par le passage entre les deux barils rouges et photographie les cadres des 3 casiers. Corps à trouver : mobil-home bleu sous le château d'eau (plancher cassé à droite), coffre de la voiture rose à la casse près du Pay 'N' Spray, voiture immergée au bord d'un petit plan d'eau au sud-ouest. Après le rappel, retourne au bunker : vas-y seul pour améliorer la relation Jason–Lucia.", "Chap. 2"],
+["La planque des Exotic Animals", "Three Sheets Liquor, Key Lento", "Après la demande de rhum de Shirley, reviens enquêter sur les bruits de l'arrière-boutique, escalade la clôture à côté, gagne la bagarre et écoute le perroquet qui parle du « générateur ». Butin : 1 300 $ dans la grille près du générateur, 900 $ dans le coffre, 100 $ dans la caisse.", "maj,Chap. 1"],
+["L'usine à nounours (entrepôt Apollo Aggregates)", "Au sud-est de Hamlet, après trois piscines", "Entrepôt rouge Apollo Aggregates, à forcer par la porte latérale grise. Dès le chapitre 1, environ 20 000 $ au total. Lunettes dans la caisse jaune dehors · SMG Type 9 (à droite de l'entrée) et fusil Duke 556 · sac de billets marqués · cocaïne dans les vans à nounours et sur les bureaux · pistolet Kalinga 50 · coffre avec une carte Leroy Rook (~6 000 $ chez le prêteur sur gages) · ouvre le rideau arrière : un 2e van.", "maj,Chap. 1"],
+["Le motel délabré au tigre", "Au sud de Hamlet", "Suis les cris : un homme rampe dehors, un tigre en attaque un autre à l'intérieur. Butin : plus de 1 000 $ dans le coffre, ~640 $ de cocaïne, et le sniper Kingfisher's Laird 350 dans une mallette.", ""],
+["L'entrepôt industriel aux cris", "Au sud de Hamlet, près de l'autoroute", "Pas d'icône sur la carte : guide-toi aux cris. Fouille les pièces : fusil à pompe Marabunta Grande Hobo dans une mallette, du cash sur une table et dans une caisse à outils jaune.", ""],
+["La mixtape The Sniper of La Perle", "4 affiches à scanner avec WAiNK", "Aunt Zola's (NW 11th St, La Perle) : sur le panneau à gauche de l'entrée · Twa Ponya Tattoo (Del Rio Blvd, La Perle) : sur la table juste à droite · Drip Drops (Del Rio Blvd, La Perle) : sur le comptoir derrière l'écran du vendeur · Jack of Hearts (Mirimar Dr, Crosstown) : à l'étage, 1re porte à gauche du couloir des studios, mur du fond près de la flightcase au ventilateur. Tu débloques une mixtape de 40 min : Gauche > On Demand > podcasts. Avec The Vault, ça valide les 2 playlists uniques du 100 %.", "new"],
+["The Final Flush", "Toilettes publiques de Corsair Key, à côté de Key Lento", "Dès le chapitre 1 : scanne le QR code de l'affiche avec WAiNK et réponds TRUTH · rejoins Dr. Merle au Frank's Waffles et suis-le jusqu'à la station d'épuration · utilise le panneau de la passerelle pour ouvrir la salle de clonage et tire la chasse. Récompense : endurance maximale augmentée pour de bon.", "new,Chap. 1"],
+["L'enfer et Satan", "Au nord de Port Gellhorn, la nuit", "Parle aux deux métalleux (Beelzebub) dans la maison au garage ouvert, monte dans leur van, puis maintiens L2 devant le feu. Contre Satan : abats ses sbires et tire quand sa barre devient rouge. Récompenses : fusil à pompe Hellspawn Comshot 12, haut Circles of Hell, un tatouage et la santé maximale augmentée pour de bon.", "new"],
+["La chasse de Hyde Island", "Hyde Island, tout en haut de la carte (nord de Lummox)", "Viens seul en bateau ou en hélico et marche sur l'île. Survis au chasseur en armure (chien et sniper) et atteins le hangar à bateau : cash et sniper Island Poacher FF-50.", "new"],
+["Les Backrooms", "Conteneur de Lake Tallaloko, au nord de Millport", "Avec Jason, utilise l'objet « ??? » pour entrer. Sors par l'invite pour sauter en bas : endurance maximale augmentée et un tatouage.", "new,com"],
+["Le motel de Scarface", "Sunlite Motel, Ocean Beach", "Vers midi, inspecte une chambre de l'étage : une scène reprend le deal du motel de Scarface. Ensuite tu peux récupérer l'arme Little Friend W-10.", "new"],
+["Le rituel du pentagramme", "Entrepôt non marqué au nord de Capri, près de Tortoise Lake", "La nuit, assomme un passant, porte-le à l'intérieur et allonge-le sur le pentagramme. Séquence d'horreur. Sauvegarde avant.", "new,com"],
+["Le tueur de Lake Bonner", "Lake Bonner", "Après minuit, examine les quatre victimes laissées avec une carte de visite, puis lis la note dans la maison au nord-ouest.", "new,com"],
+["Le bateau fantôme", "Phare St. Lucia, Little Hardin Island", "Monte la nuit, lis le journal des gardiens, puis prends le bateau jusqu'à l'épave du Cursed Knife.", "new,com"],
+["Le cimetière d'animaux", "Bois au sud de Grayson, près de la SR-73 (Lummox County)", "Trouve l'autel et scanne-le avec WAiNK : il compte comme curiosité.", "new"],
+["Le ring de catch de Gentrifier", "Hamlet", "Bats le catcheur pour gagner un masque de luchador.", "new"],
+["Trophée Capital Offense", "Sunrise Premium Autos, Southside (Vice City)", "Avec le Key Cloner, vole la Banshee bleue et sors-la en traversant la vitrine du showroom.", "new"],
+["Trophée In The Beginning…", "Ocean View Rooftop Bar, Ocean Beach", "Commande un cocktail au bar sur le toit.", "new"]]},
 {id:"armes",n:"Armes",t:"Armes uniques",p:"Une fois ramassées, elles restent dans le casier d'armes de l'Ammu-Nation, partagées entre Jason et Lucia (accessoires non modifiables).",i:[
-["Revolver H&L .38 de Donnie", "Mission « Don Gone »", "Ouvre le coffre de la voiture et prends-le avant de la détruire, sinon il est perdu pour de bon.", "new,rat"],
-["Laird 350 du chasseur", "Route à l'ouest de Hamlet (Grassrivers), près de la grande route", "Repère un coup de feu : deux chasseurs, dont Todd, blessé. Conduis-le à l'hôpital avec leur pick-up, garé un peu plus loin.", "new"],
-["Kingfisher W22 Small Game Rifle", "Kingfisher Compound, Grassrivers", "Une fois que Donnie t'a parlé du braquage : arrive en bateau, nettoie le ponton, entre dans le bâtiment le plus proche de l'eau et ouvre la caisse sur le bureau.", "new"],
-["Kingfisher's Laird 350", "Motel délabré au sud de Hamlet", "La mallette dans la chambre du tigre (fiche dans Planques).", "new"],
-["Marabunta Grande Hobo Shotgun", "Entrepôt industriel au sud de Hamlet", "La mallette dans l'une des pièces (fiche dans Planques).", "new"],
-["Assassin Nipper .38", "Épave, pointe sud de l'île du sud-est, Permit Keys", "Au même endroit que la curiosité WAiNK Derelict Spy Vessel et une vieille note.", "new"],
-["Smuggler's Gorse 425", "Île la plus au nord des Permit Keys", "Longe la côte jusqu'au bateau de contrebandier abandonné et fouille autour.", "new"],
-["SMG Type 9, Duke 556 et Kalinga 50", "Entrepôt de South Vice-Dale", "À ramasser avec le reste du butin (fiche dans Planques).", "new"]]},
+["Revolver H&L .38 de Donnie", "Mission « Don Gone »", "Ouvre le coffre de la voiture et prends-le avant de la détruire, sinon il est perdu pour de bon.", "rat"],
+["Laird 350 du chasseur", "Route à l'ouest de Hamlet (Grassrivers), près de la grande route", "Repère un coup de feu : deux chasseurs, dont Todd, blessé. Conduis-le à l'hôpital avec leur pick-up, garé un peu plus loin.", ""],
+["Kingfisher W22 Small Game Rifle", "Kingfisher Compound, Grassrivers", "Une fois que Donnie t'a parlé du braquage : arrive en bateau, nettoie le ponton, entre dans le bâtiment le plus proche de l'eau et ouvre la caisse sur le bureau.", ""],
+["Kingfisher's Laird 350", "Motel délabré au sud de Hamlet", "La mallette dans la chambre du tigre (fiche dans Planques).", ""],
+["Marabunta Grande Hobo Shotgun", "Entrepôt industriel au sud de Hamlet", "La mallette dans l'une des pièces (fiche dans Planques).", ""],
+["Assassin Nipper .38", "Épave, pointe sud de l'île du sud-est, Permit Keys", "Au même endroit que la curiosité WAiNK Derelict Spy Vessel et une vieille note.", ""],
+["Smuggler's Gorse 425", "Île la plus au nord des Permit Keys", "Longe la côte jusqu'au bateau de contrebandier abandonné et fouille autour.", ""],
+["SMG Type 9, Duke 556 et Kalinga 50", "Entrepôt de South Vice-Dale", "À ramasser avec le reste du butin (fiche dans Planques).", "new"],
+["Brainwasher 1922, pistolet du président, Cold War 556", "Bunker du président", "Voir la fiche dans Énigmes.", "new"],
+["Crabshack VF5", "Avant-poste de Pelican Valley", "Dans le hangar à bateau, code 0212 (fiche dans Énigmes).", "new"],
+["Hellspawn Comshot 12", "Au nord de Port Gellhorn", "Récompense du combat contre Satan (fiche dans Planques).", "new"],
+["Island Poacher FF-50", "Hyde Island", "Récompense de la chasse (fiche dans Planques).", "new"],
+["Little Friend W-10", "Sunlite Motel, Ocean Beach", "Après la scène Scarface (fiche dans Planques).", "new"],
+["Gutter Ball (fusil à pompe)", "Bowling de Port Gellhorn", "Braque le bowling et échappe-toi : trophée Let's Go Bowling en prime.", "new"],
+["Tallaloko Knife", "Cabane de Lake Tallaloko", "Code 7304 (fiche dans Énigmes).", "new"]]},
 {id:"tresors",n:"Épaves",t:"Épaves et trésors de Kenton",p:"33 découvertes sous-marines au total ; voici les sites connus, tous dans le comté de Mariana.",i:[
-["Équipement et méthode","Island Dreams","Prends le Huntress de Kenton (amarré à Island Dreams) ou, après « Maritime Disputes », le Rugger Fortune. Bouteilles obligatoires. Pilote auto : Triangle deux fois. Détecteur de métaux avec L1, balaie au stick droit, nage lentement vers le bip, ramasse les reflets au fond. Vends les sets complets à Kenton : bonus bien plus gros qu'à l'unité.",""],
-["Nuestra Señora del Ocio","Key Lento","Trouvée pendant la mission « Island Dreams ». Ramasse les 10 doublons pour la valider.","Chap. 1"],
-["Nuestra Señora de la Noche","Au sud de Key Lento","7 trésors : chandelier, pipe dragon, saint en ivoire, gantelet en étain, gemme violette, statue serpentine, doublon taché.",""],
-["Nuestra Señora de la Ética Laxa","Au sud de Key Lento et d'Abismo Key","5 trésors : tabatière, doublon cabossé, cuillère de cérémonie, calice et pendentif en or.",""],
-["Urca de Cinco Torres","Côte sud-est de Key Lento, près des îlots verts","6 trésors : masque de cérémonie, assiette, gant en or, coupe à œil de jade, doublon rouillé, collier sacré.",""],
-["Nuestra Señora Lujuriosa","Côte sud-est de Key Lento, près des îlots verts","6 trésors : bol et couteau de cérémonie, lama et statuette en or, chope de jade, doublon brillant.",""],
-["Urca de Santa Sierra","À l'est de Key Lento","6 trésors : longue-vue, compas, montre de poche, cloche Santa Sierra, flasque en argent, doublon usé.",""],
-["Belpoint Strait","Pointe sud de Belpoint, à l'ouest de Bobcat Bight","Pas d'épave, plongée profonde. 5 trésors (bracelet, lingot, assiette aviaire, poisson d'or, graal). Ne compte pas dans les découvertes sous-marines.",""],
+["Équipement et méthode", "Island Dreams", "Prends le Huntress de Kenton (amarré à Island Dreams) ou, après « Maritime Disputes », le Rugger Fortune. Bouteilles obligatoires. Pilote auto : Triangle deux fois. Détecteur de métaux avec L1, balaie au stick droit, nage lentement vers le bip, ramasse les reflets au fond. Vends les sets complets à Kenton : bonus bien plus gros qu'à l'unité.", ""],
+["Nuestra Señora del Ocio", "Key Lento", "Trouvée pendant la mission « Island Dreams ». Ramasse les 10 doublons pour la valider.", "Chap. 1"],
+["Nuestra Señora de la Noche", "Au sud de Key Lento", "7 trésors : chandelier, pipe dragon, saint en ivoire, gantelet en étain, gemme violette, statue serpentine, doublon taché.", ""],
+["Nuestra Señora de la Ética Laxa", "Au sud de Key Lento et d'Abismo Key", "5 trésors : tabatière, doublon cabossé, cuillère de cérémonie, calice et pendentif en or.", ""],
+["Urca de Cinco Torres", "Côte sud-est de Key Lento, près des îlots verts", "6 trésors : masque de cérémonie, assiette, gant en or, coupe à œil de jade, doublon rouillé, collier sacré.", ""],
+["Nuestra Señora Lujuriosa", "Côte sud-est de Key Lento, près des îlots verts", "6 trésors : bol et couteau de cérémonie, lama et statuette en or, chope de jade, doublon brillant.", ""],
+["Urca de Santa Sierra", "À l'est de Key Lento", "6 trésors : longue-vue, compas, montre de poche, cloche Santa Sierra, flasque en argent, doublon usé.", ""],
+["Belpoint Strait", "Pointe sud de Belpoint, à l'ouest de Bobcat Bight", "Pas d'épave, plongée profonde. 5 trésors (bracelet, lingot, assiette aviaire, poisson d'or, graal). Ne compte pas dans les découvertes sous-marines.", ""],
 ["Bobcat Dive Site","À l'ouest de Bobcat Key, sud-ouest de la carte","Pas d'épave. 6 trésors (astrolabe, sifflet, pirate en céramique, cadran solaire, sablier, boucle de pirate). Ne compte pas dans les découvertes.",""]]},
 {id:"argent",n:"Argent",t:"Gagner et garder l'argent",p:"Le cash est physique et rare au début. D'abord le protéger, ensuite le faire grossir.",i:[
-["Ne jamais se balader plein de cash","Appli BuckMe","Tu portes 20 000 $ max et tu perds tout si tu meurs ou te fais arrêter. Téléphone > BuckMe > ATM Finder pour aller déposer au distributeur le plus proche.",""],
-["Détrousser les autres criminels","En roaming","1 000 à 15 000 $. Repère sirènes, alarmes, coups de feu : braquage, convoyeur, deal au port, voiture en fuite… et récupère leur butin. Plus rentable aux chapitres 2 et 3. Viens à deux, ils portent parfois plusieurs sacs.",""],
-["Voler des voitures pour Moses","Dès le chapitre 2","Il veut des voitures anciennes et discrètes et indique souvent où elles sont garées. Quelques milliers de dollars, avec un délai entre deux ventes. Au chapitre 3, Randy paie mieux les voitures haut de gamme.","Chap. 2"],
-["Demolition Derby","Ambrosia Raceway","3 800 à 6 300 $ par victoire, l'ovale paie environ le double du circuit en huit. Loue une voiture sur place pour quelques centaines de dollars. Répétable.",""],
-["Chasser pour Bret","Lummox County, chapitre 2","Jason uniquement. Des centaines à quelques milliers de dollars par bête (un sanglier à 2 500 $), les animaux légendaires paient le plus. Gare-toi devant chez lui : il achète les petites prises directement dans ton coffre.","Chap. 2"],
-["Braquer les boutiques par la porte arrière","Dès le chapitre 3 (snap gun)","6 000 à 15 000 $. Neutralise le personnel, efface la vidéosurveillance, coupe l'alarme, trouve le coffre, vide vitrines et caisses.","Chap. 3"],
-["Largages de Pilot Pete","Chapitre 3, puis régulier au 4","10 000 à 20 000 $ par vol : larguer des colis à des acheteurs dans un temps limité. Entraîne-toi au pilotage avant.","Chap. 3"],
-["Banques et Payday Loans : attendre","Chapitre 3","Les billets peuvent contenir des packs d'encre qui explosent tant que tu n'as pas le brouilleur, obtenu au chapitre 3.","Chap. 3"],
-["Les bons receleurs","Little Cuba et ailleurs","Trois catégories : narcotiques, bijoux, billets marqués. Yasmani (Little Cuba) paie bien bijoux et billets marqués, Tyrone les narcotiques.",""],
-["Les petites sources","Partout","Coffres de voiture, lockboxes sur les toits, bateaux échoués sur la côte (briques de coke), ATM arrachables avec un camion à treuil (bruyant). Les bastions de gangs paient gros mais demandent une vraie fusillade ou de l'infiltration.",""],
-["Fouiller les voitures en panne", "Routes de Leonida, au hasard", "Propose ton aide aux conducteurs en panne et jette un œil au coffre : souvent un sac de ~1 280 $ de narcotiques. Revends-le au Brian's Lockup, l'argent arrive dans ta boîte aux lettres le lendemain.", "new"],
-["Les crashs d'avion", "Suis la fumée (Grassrivers)", "~1 000 $ de cocaïne au sol sous l'épave en feu, plus un corps à fouiller et un pistolet lance-fusées. Pars vite : rivaux et police débarquent.", "new"],
-["Livrer à Moses sans une rayure", "Mo's Mod Shop, chapitre 2", "Bonus si la voiture arrive intacte ; les gros pick-up paient plus. Répétable.", "new,Chap. 2"],
+["Ne jamais se balader plein de cash", "Appli BuckMe", "Tu portes 20 000 $ max et tu perds tout si tu meurs ou te fais arrêter. Téléphone > BuckMe > ATM Finder pour aller déposer au distributeur le plus proche.", ""],
+["Détrousser les autres criminels", "En roaming", "1 000 à 15 000 $. Repère sirènes, alarmes, coups de feu : braquage, convoyeur, deal au port, voiture en fuite… et récupère leur butin. Plus rentable aux chapitres 2 et 3. Viens à deux, ils portent parfois plusieurs sacs.", ""],
+["Voler des voitures pour Moses", "Dès le chapitre 2", "Il veut des voitures anciennes et discrètes et indique souvent où elles sont garées. Quelques milliers de dollars, avec un délai entre deux ventes. Au chapitre 3, Randy paie mieux les voitures haut de gamme.", "Chap. 2"],
+["Demolition Derby", "Ambrosia Raceway", "3 800 à 6 300 $ par victoire, l'ovale paie environ le double du circuit en huit. Loue une voiture sur place pour quelques centaines de dollars. Répétable.", ""],
+["Chasser pour Bret", "Lummox County, chapitre 2", "Jason uniquement. Des centaines à quelques milliers de dollars par bête (un sanglier à 2 500 $), les animaux légendaires paient le plus. Gare-toi devant chez lui : il achète les petites prises directement dans ton coffre.", "Chap. 2"],
+["Braquer les boutiques par la porte arrière", "Dès le chapitre 3 (snap gun)", "6 000 à 15 000 $. Neutralise le personnel, efface la vidéosurveillance, coupe l'alarme, trouve le coffre, vide vitrines et caisses.", "Chap. 3"],
+["Largages de Pilot Pete", "Chapitre 3, puis régulier au 4", "10 000 à 20 000 $ par vol : larguer des colis à des acheteurs dans un temps limité. Entraîne-toi au pilotage avant.", "Chap. 3"],
+["Banques et Payday Loans : attendre", "Chapitre 3", "Les billets peuvent contenir des packs d'encre qui explosent tant que tu n'as pas le brouilleur, obtenu au chapitre 3.", "Chap. 3"],
+["Les bons receleurs", "Little Cuba et ailleurs", "Trois catégories : narcotiques, bijoux, billets marqués. Yasmani (Little Cuba) paie bien bijoux et billets marqués, Tyrone les narcotiques.", ""],
+["Les petites sources", "Partout", "Coffres de voiture, lockboxes sur les toits, bateaux échoués sur la côte (briques de coke), ATM arrachables avec un camion à treuil (bruyant). Les bastions de gangs paient gros mais demandent une vraie fusillade ou de l'infiltration.", ""],
+["Fouiller les voitures en panne", "Routes de Leonida, au hasard", "Propose ton aide aux conducteurs en panne et jette un œil au coffre : souvent un sac de ~1 280 $ de narcotiques. Revends-le au Brian's Lockup, l'argent arrive dans ta boîte aux lettres le lendemain.", ""],
+["Les crashs d'avion", "Suis la fumée (Grassrivers)", "~1 000 $ de cocaïne au sol sous l'épave en feu, plus un corps à fouiller et un pistolet lance-fusées. Pars vite : rivaux et police débarquent.", ""],
+["Livrer à Moses sans une rayure", "Mo's Mod Shop, chapitre 2", "Bonus si la voiture arrive intacte ; les gros pick-up paient plus. Répétable.", "Chap. 2"],
 ["Fin du chapitre 1 : ne garde pas ton cash", "Chapitre 1", "D'après Beebom, l'argent gagné au chapitre 1 est perdu à la fin du chapitre : dépense-le ou mets-le en banque avant d'avancer. Pas encore recoupé ailleurs.", "new,com,rat,Chap. 1"]]},
 {id:"keylento",n:"Key Lento",t:"Key Lento à la loupe",p:"Tous les objets de la zone de départ, rue par rue (la maison de Jason est dans Priorités).",i:[
-["Carte NINE1NINE (Aimie)","The Rusty Anchor (NO)","Dans les toilettes de la Captain's Log Room. Sur place aussi : un adversaire de billard (bar, à gauche) et la borne d'arcade Bang For Your Buck en face du bar.",""],
-["Montre de luxe et magazine Pêche","Dolphin Dr, maison de la fête","À l'étage, première chambre à gauche, sur la table près de la fenêtre.",""],
-["Carte Los Santos Pounders (Lionel Taber)","Dolphin Dr, maison de la fête","Dans les toilettes.",""],
-["Livre Killer Prom (échange de livres)","Dolphin Dr","Sur une étagère tortue au bord de la route, deux maisons après la maison aux espadons.",""],
-["3 paniers de basket de Dolphin Dr","Dolphin Dr","Jardin de la maison la plus au nord-est · maison aux espadons (ballon dans le garage) · plus au sud côté est, au-dessus d'un garage.",""],
-["Bravado Tropic Dawn Youga","New Wave Custom & Repairs","Véhicule remarquable dans l'entrepôt, près du croisement Dolphin Dr / Sunbelt Hwy. Entre au snap gun, scanne avec WAiNK.",""],
-["Panier de Peach Palm Dr","Peach Palm Dr","Maison dans le virage, à l'ouest de chez Jason, ballon à côté du garage.",""],
-["Badger R&D Tower + carte Thelma","Sunset Dr","Repère WAiNK juste au sud du panier le plus au nord. La carte Delights Dancers est tout en haut de la tour.",""],
-["Carte Georgia (NINE1NINE)","Steven Stachan Construction, Sunset Dr","Entre par l'arrière, à côté d'une caisse verte.",""],
-["Christmas House et Nagasaki Rudolph Tao","Sunset Dr / Laguna Dr","Scanne la maison décorée (curiosité WAiNK) et la voiture garée devant. Plus visible la nuit.",""],
-["Livre Trigger Happy","Maison de plage, Sunset Dr","Monte l'escalier, coin de la table de la salle à manger.",""],
-["Shrimp & Save Shifter et Deep Sea Chalet","Pacific Dr","Scanne la voiture devant le Shrimp & Save, puis la fresque à l'arrière du centre de plongée Plunge Masters.",""],
-["Wonder Whale et panier de Surfside Dr","Surfside Dr","Scanne la baleine devant le bâtiment. Le panier est dans l'enclos à l'ouest du Poolside Bar du Crastenburg.",""],
-["Cousin Carlo's Akane et panier du Red Lotus","Sunbelt Hwy","Voiture devant Cousin Carlo's. Panier derrière The Red Lotus, près de Barnacle Beauties.",""],
-["Fatal Incursion Plaque","Pointe de Key Lento","Sculpture WAiNK au bord de l'eau.",""]]},
+["Carte NINE1NINE (Aimie)", "The Rusty Anchor (NO)", "Dans les toilettes de la Captain's Log Room. Sur place aussi : un adversaire de billard (bar, à gauche) et la borne d'arcade Bang For Your Buck en face du bar.", ""],
+["Montre de luxe et magazine Pêche", "Dolphin Dr, maison de la fête", "À l'étage, première chambre à gauche, sur la table près de la fenêtre.", ""],
+["Carte Los Santos Pounders (Lionel Taber)", "Dolphin Dr, maison de la fête", "Dans les toilettes.", ""],
+["Livre Killer Prom (échange de livres)", "Dolphin Dr", "Sur une étagère tortue au bord de la route, deux maisons après la maison aux espadons.", ""],
+["3 paniers de basket de Dolphin Dr", "Dolphin Dr", "Jardin de la maison la plus au nord-est · maison aux espadons (ballon dans le garage) · plus au sud côté est, au-dessus d'un garage.", ""],
+["Bravado Tropic Dawn Youga", "New Wave Custom & Repairs", "Véhicule remarquable dans l'entrepôt, près du croisement Dolphin Dr / Sunbelt Hwy. Entre au snap gun, scanne avec WAiNK.", ""],
+["Panier de Peach Palm Dr", "Peach Palm Dr", "Maison dans le virage, à l'ouest de chez Jason, ballon à côté du garage.", ""],
+["Badger R&D Tower + carte Thelma", "Sunset Dr", "Repère WAiNK juste au sud du panier le plus au nord. La carte Delights Dancers est tout en haut de la tour.", ""],
+["Carte Georgia (NINE1NINE)", "Steven Stachan Construction, Sunset Dr", "Entre par l'arrière, à côté d'une caisse verte.", ""],
+["Christmas House et Nagasaki Rudolph Tao", "Sunset Dr / Laguna Dr", "Scanne la maison décorée (curiosité WAiNK) et la voiture garée devant. Plus visible la nuit.", ""],
+["Livre Trigger Happy", "Maison de plage, Sunset Dr", "Monte l'escalier, coin de la table de la salle à manger.", ""],
+["Shrimp & Save Shifter et Deep Sea Chalet", "Pacific Dr", "Scanne la voiture devant le Shrimp & Save, puis la fresque à l'arrière du centre de plongée Plunge Masters.", ""],
+["Wonder Whale et panier de Surfside Dr", "Surfside Dr", "Scanne la baleine devant le bâtiment. Le panier est dans l'enclos à l'ouest du Poolside Bar du Crastenburg.", ""],
+["Cousin Carlo's Akane et panier du Red Lotus", "Sunbelt Hwy", "Voiture devant Cousin Carlo's. Panier derrière The Red Lotus, près de Barnacle Beauties.", ""],
+["Fatal Incursion Plaque","Pointe de Key Lento","Sculpture WAiNK au bord de l'eau.",""],
+["Dolores et ses œufs", "Sous la maison brûlée de Jason", "Après le chapitre 1, reviens à la maison incendiée : Dolores couve des œufs sous l'escalier, sous la maison. Tu ne peux pas la déplacer.", "new"],
+["La maison de Mandy", "Peach Palm Dr", "Indices de tueur en série : un doigt coupé dans le tuyau et une botte pleine d'outils.", "new"]]},
 {id:"waink",n:"WAiNK",t:"Repères et curiosités WAiNK",p:"100 scans pour le trophée You WAiNKer! : 31 repères, 35 curiosités, 23 sculptures et des tags No Flusher. Voici ceux déjà localisés.",i:[
-["Derelict Spy Vessel","Permit Keys","Plage à la pointe sud de l'île la plus au sud-est de la chaîne.",""],
-["Dead Sharks","Grassrivers","Grande île à l'ouest de Cottonmouth Lake.",""],
-["Beach Party Site","Permit Keys","Île centrale ; scanne la cabane en bois avec l'enseigne orange Fizzazz.",""],
-["NoFlusher Homestead","Grassrivers","Île à la forme bizarre à l'ouest de Pelican Valley : un cadavre sur des toilettes, scanne le bâtiment.",""],
-["Desert Island Piano","Shoeless Keys","Minuscule île à l'ouest de la zone, au sud de Cottonmouth Lake.",""],
-["Abismo Key Carcass","Abismo Key","Carcasse sur la plage sud, au sud-ouest du départ.",""],
-["Wetman Bay Carcass","Grassrivers","Petite île de Wetman Bay. Attention aux alligators.",""],
-["Big Entrance","Dalton Island","Descends l'escalier sous la grande sculpture dorée et scanne le message au mur.",""],
-["Fingerpost","Southwind, Permit Keys","Nord sablonneux de la plus grande île, juste à l'est de Barrage Gun Supply.",""],
-["Vibrant Pond","Grassrivers","Panneau « no swimming » sur Longneck Trl, au sud.",""],
-["Bobcat Key Experimental Home","Mariana County","Au large de la côte ouest de Bobcat Key.",""],
-["Lawton Co. Paper Mill","Moreau, Lummox County","Au nord de la station West Kalaga 247, près d'Adler Creek.",""],
-["Farmer Scrumpy's Apple Orchard","Manifest Canyon, Kelly County","Au nord du Rodgers Ranch & Shooting Range.",""],
-["Thicc Herbie","Abismo Key","Scanne le dirigeable depuis le point de vue nord-ouest.",""],
-["Gellhorn Fun Fair","Port Gellhorn, Kelly County","La vieille grande roue, au nord de l'Oyster Point Gas Stop.",""],
-["Downtown Periscope et Dock Ring","Downtown Vice City","Tous deux près de Catalan Blvd (le Dock Ring est la grande roue).",""],
-["Sky Ride","Emerald Springs, Kelly County","À l'est de l'Emerald River, sous les arbres.",""],
-["Belpoint Lighthouse","Belpoint","Pointe sud, accessible en bateau depuis Capri.",""],
-["Kalaga Lookout","Mount Kalaga National Park","Point de vue marqué par une fresque d'astronaute.",""],
-["Hoffman Observatory","North Kelly County (ouest)","Sur une colline qui domine Vice City.",""],
-["Grayson Assembly","Grayson, Lummox County","L'église au sud du Ledford Motorcycle Workshop, sur la SR-45.",""],
+["Derelict Spy Vessel", "Permit Keys", "Plage à la pointe sud de l'île la plus au sud-est de la chaîne.", ""],
+["Dead Sharks", "Grassrivers", "Grande île à l'ouest de Cottonmouth Lake.", ""],
+["Beach Party Site", "Permit Keys", "Île centrale ; scanne la cabane en bois avec l'enseigne orange Fizzazz.", ""],
+["NoFlusher Homestead", "Grassrivers", "Île à la forme bizarre à l'ouest de Pelican Valley : un cadavre sur des toilettes, scanne le bâtiment.", ""],
+["Desert Island Piano", "Shoeless Keys", "Minuscule île à l'ouest de la zone, au sud de Cottonmouth Lake.", ""],
+["Abismo Key Carcass", "Abismo Key", "Carcasse sur la plage sud, au sud-ouest du départ.", ""],
+["Wetman Bay Carcass", "Grassrivers", "Petite île de Wetman Bay. Attention aux alligators.", ""],
+["Big Entrance", "Dalton Island", "Descends l'escalier sous la grande sculpture dorée et scanne le message au mur.", ""],
+["Fingerpost", "Southwind, Permit Keys", "Nord sablonneux de la plus grande île, juste à l'est de Barrage Gun Supply.", ""],
+["Vibrant Pond", "Grassrivers", "Panneau « no swimming » sur Longneck Trl, au sud.", ""],
+["Bobcat Key Experimental Home", "Mariana County", "Au large de la côte ouest de Bobcat Key.", ""],
+["Lawton Co. Paper Mill", "Moreau, Lummox County", "Au nord de la station West Kalaga 247, près d'Adler Creek.", ""],
+["Farmer Scrumpy's Apple Orchard", "Manifest Canyon, Kelly County", "Au nord du Rodgers Ranch & Shooting Range.", ""],
+["Thicc Herbie", "Abismo Key", "Scanne le dirigeable depuis le point de vue nord-ouest.", ""],
+["Gellhorn Fun Fair", "Port Gellhorn, Kelly County", "La vieille grande roue, au nord de l'Oyster Point Gas Stop.", ""],
+["Downtown Periscope et Dock Ring", "Downtown Vice City", "Tous deux près de Catalan Blvd (le Dock Ring est la grande roue).", ""],
+["Sky Ride", "Emerald Springs, Kelly County", "À l'est de l'Emerald River, sous les arbres.", ""],
+["Belpoint Lighthouse", "Belpoint", "Pointe sud, accessible en bateau depuis Capri.", ""],
+["Kalaga Lookout", "Mount Kalaga National Park", "Point de vue marqué par une fresque d'astronaute.", ""],
+["Hoffman Observatory", "North Kelly County (ouest)", "Sur une colline qui domine Vice City.", ""],
+["Grayson Assembly", "Grayson, Lummox County", "L'église au sud du Ledford Motorcycle Workshop, sur la SR-45.", ""],
 ["Big Udder et château d'eau Tucker's","Emerald Springs, Kelly County","Silo peint en vache au sud de la CR 62 ; château d'eau de Tucker's Citrus Farms, à l'est de Port Gellhorn.",""]]},
 {id:"eggs",n:"Easter eggs",t:"Clins d'œil aux autres jeux",p:"Les références à GTA, Red Dead et à la pop culture. Rien à gagner, tout à voir.",i:[
-["Le bateau volé de Michael (GTA 5)","Devant la planque de Jason","Monte sur le pont et regarde le GPS : il affiche la carte de Los Santos.",""],
-["Le western de New Austin (Red Dead)","Jacob's Tavern, Millport","Ouvre le livre dans le bar.",""],
-["Lethal by Design, mémoires de Liberty City","Maison de Jason","Petite table près de la porte arrière (GTA 4).",""],
-["Fabian LaRouche est de retour","Magazine à l'arrière de chez Jason","Feuillette-le pour trouver ses photos (GTA 5).",""],
-["Sonnerie de Michael","Téléphone > Réglages > Sonneries","Choisis « Windchimes ».",""],
-["Race and Chase 7","Appli Snapmatic","Fais défiler 30 à 40 s pour tomber sur un post vert à couverture de dessin animé.",""],
-["Macca & Friends","Télé, chaîne Weazel","Épisodes d'environ 8 minutes.",""],
-["Phil's Ammu-Nation","Vice City","Le magasin porte le nom de Phil Cassidy.",""],
-["Ocean View Hotel","Vice Beach","La voiture de sport jaune est garée à la même place que dans GTA Vice City.",""],
-["Big Smoke Cigar Co.","Centre de Vice City","À repérer sur les devantures.",""],
-["Hommages à Tommy et Lance","Vice City","Chemises à fleurs, t-shirt V-Rock, costume blanc et chemise violette…",""],
-["Billets aux présidents de Red Dead","Liasses dans les boutiques et braquages","Zoome en mode photo.",""],
-["Cartes postales de Grand Senora et Grapeseed","Mobil-homes de Grass Rivers","Sur les murs (GTA 5).",""],
-["Le podcast sur Floyd, Debra et Wade","Radio / podcast","On y apprend que Wade a porté le chapeau pour Trevor.",""],
-["Mr. Raspberry Jam et nains de jardin","Boutiques de souvenirs des Keys","Sur les étagères.",""],
-["Autocollants Lil' Probe'Inn","Pare-chocs des voitures","Référence à San Andreas.",""],
-["Affiche Peekhole avec vrai QR code","Murs et devantures","Scannable avec ton vrai téléphone, il mène au site de Rockstar.",""],
-["Armoiries de Leonida","Un peu partout","On y voit quelqu'un se faire manger par un alligator.",""],
-["La Fast and Furious de Paul Walker", "Garage d'une villa de Vespucci Island", "Une Mitsubishi Eclipse verte modifiée, conduisible : force le garage, démarre-la et pars avec.", "new"],
-["La plaque « ASS MAN »", "Fourrière de Hamlet", "La Phoenix rouge avec cette plaque et un flamant, clin d'œil à Seinfeld.", "new"],
-["Les Tortues Ninja", "Lake Tallaloko, East Lummox County (nord de Millport)", "Au bout d'un égout, quatre tortues à côté de boîtes de pizza et une substance verte : c'est la curiosité WAiNK « Intriguing Substance ».", "new,com"],
-["Le mystère du Chiliad, version Leonida", "Mission du début avec Donny et Brian", "En approchant du bar, deux hommes parlent d'un bunker à jetpack sous une montagne.", "new"],
-["Love Fist et l'hippopotame", "Starlet Motel", "Un autocollant Love Fist et une poubelle hippopotame violette, comme dans le Vice City de 2002.", "new"],
-["We Came Together", "Rayon d'un magasin d'électronique", "La parodie de The Last of Us, parmi les jeux en rayon.", "new"],
-["Le livre de Cairn Lake", "Livres de western (Red Dead)", "Un livre raconte la mort du hors-la-loi Flaco Hernandez à Cairn Lake, comme une mission d'Arthur Morgan. D'autres westerns sont à la Jacob's Tavern (Millport), au Brian's Marina (Key Lento) et dans un bâtiment au nord du Taco Bomb (West Kalaga).", "new"],
-["La rencontre Collateral", "Rencontre aléatoire en voiture", "Un inconnu façon Vincent (Tom Cruise dans Collateral) monte dans ta voiture et te prend en otage.", "new,com"]]},
+["Le bateau volé de Michael (GTA 5)", "Devant la planque de Jason", "Monte sur le pont et regarde le GPS : il affiche la carte de Los Santos.", ""],
+["Le western de New Austin (Red Dead)", "Jacob's Tavern, Millport", "Ouvre le livre dans le bar.", ""],
+["Lethal by Design, mémoires de Liberty City", "Maison de Jason", "Petite table près de la porte arrière (GTA 4).", ""],
+["Fabian LaRouche est de retour", "Magazine à l'arrière de chez Jason", "Feuillette-le pour trouver ses photos (GTA 5).", ""],
+["Sonnerie de Michael", "Téléphone > Réglages > Sonneries", "Choisis « Windchimes ».", ""],
+["Race and Chase 7", "Appli Snapmatic", "Fais défiler 30 à 40 s pour tomber sur un post vert à couverture de dessin animé.", ""],
+["Macca & Friends", "Télé, chaîne Weazel", "Épisodes d'environ 8 minutes.", ""],
+["Phil's Ammu-Nation", "Vice City", "Le magasin porte le nom de Phil Cassidy.", ""],
+["Ocean View Hotel", "Vice Beach", "La voiture de sport jaune est garée à la même place que dans GTA Vice City.", ""],
+["Big Smoke Cigar Co.", "Centre de Vice City", "À repérer sur les devantures.", ""],
+["Hommages à Tommy et Lance", "Vice City", "Chemises à fleurs, t-shirt V-Rock, costume blanc et chemise violette…", ""],
+["Billets aux présidents de Red Dead", "Liasses dans les boutiques et braquages", "Zoome en mode photo.", ""],
+["Cartes postales de Grand Senora et Grapeseed", "Mobil-homes de Grass Rivers", "Sur les murs (GTA 5).", ""],
+["Le podcast sur Floyd, Debra et Wade", "Radio / podcast", "On y apprend que Wade a porté le chapeau pour Trevor.", ""],
+["Mr. Raspberry Jam et nains de jardin", "Boutiques de souvenirs des Keys", "Sur les étagères.", ""],
+["Autocollants Lil' Probe'Inn", "Pare-chocs des voitures", "Référence à San Andreas.", ""],
+["Affiche Peekhole avec vrai QR code", "Murs et devantures", "Scannable avec ton vrai téléphone, il mène au site de Rockstar.", ""],
+["Armoiries de Leonida", "Un peu partout", "On y voit quelqu'un se faire manger par un alligator.", ""],
+["La Fast and Furious de Paul Walker", "Garage d'une villa de Vespucci Island", "Une Mitsubishi Eclipse verte modifiée, conduisible : force le garage, démarre-la et pars avec.", ""],
+["La plaque « ASS MAN »", "Fourrière de Hamlet", "La Phoenix rouge avec cette plaque et un flamant, clin d'œil à Seinfeld.", ""],
+["Les Tortues Ninja", "Égout entre Lake Tallaloko et Millport (Lummox County)", "De préférence le soir ou la nuit : au bout de l'égout, quatre tortues à côté de boîtes de pizza. Scanne l'eau verte avec WAiNK, c'est la curiosité « Intriguing Substance ».", "maj,com"],
+["Le mystère du Chiliad, version Leonida", "Mission du début avec Donny et Brian", "En approchant du bar, deux hommes parlent d'un bunker à jetpack sous une montagne.", ""],
+["Love Fist et l'hippopotame", "Starlet Motel", "Un autocollant Love Fist et une poubelle hippopotame violette, comme dans le Vice City de 2002.", ""],
+["We Came Together", "Magasin Game Horde, Port Gellhorn", "La parodie de The Last of Us, sur les étagères parmi les jeux.", "maj"],
+["Le livre de Cairn Lake", "Livres de western (Red Dead)", "Un livre raconte la mort du hors-la-loi Flaco Hernandez à Cairn Lake, comme une mission d'Arthur Morgan. D'autres westerns sont à la Jacob's Tavern (Millport), au Brian's Marina (Key Lento) et dans un bâtiment au nord du Taco Bomb (West Kalaga).", ""],
+["La rencontre Collateral", "Rencontre aléatoire en voiture", "Un inconnu façon Vincent (Tom Cruise dans Collateral) monte dans ta voiture et te prend en otage.", "new,com"],
+["La peinture d'Undead Nightmare", "Garage du bâtiment le plus au nord des Rialto Islands, Vice City", "Un tableau d'Ayauhtéotl, la déesse de l'extension zombie de Red Dead Redemption.", "new"],
+["La maison de Breaking Bad", "Capri", "Glisse-toi sous la bâche de désinsectisation.", "new"],
+["Jimmy De Santa", "Mission « Headliners », chapitre 4", "Un VIP qui ressemble fort à Jimmy, le fils de Michael, devenu influenceur crypto.", "new"]]},
 {id:"astuces",n:"Astuces",t:"Astuces de jeu",p:"Les réglages et réflexes qui changent tout.",i:[
-["Difficulté plus douce sans perdre de trophées","Options > Réglages > Gameplay","Options 24 et 25 : Accessible Combat (tu encaisses moins, les ennemis plus) et Reduced Vehicle Damage.",""],
-["Retrouver les commandes de GTA 5","Options > Réglages > Control Scheme","Choisis « Classic ».",""],
-["Voler plus vite","Mini-jeux slim jim / clé clonée / démarrage","Cherche la zone rose avec les sticks pour accélérer l'action.",""],
-["Trouver la prochaine mission","Carte > Droite","Index des missions : obligatoires en haut, optionnelles en dessous, Croix pour poser un repère.",""],
-["Pas de voyage rapide : RydeMe","Téléphone > RydeMe","Pose un repère, réserve, L2 pour viser le chauffeur, maintiens Triangle pour sauter le trajet (100 $, plus si c'est loin). Changer de perso est encore plus rapide et gratuit.",""],
-["Repères express","Maintenir Bas","Boutiques et missions proches sans ouvrir la carte, R3 pour lancer le GPS.",""],
-["Garder une voiture volée","Pay 'N' Spray","Sélectionne Register pour changer les plaques (prix selon la valeur). Il faut des places libres ; achète garages et parkings dans l'appli Vice City Real Estate. Sans immatriculation, la voiture peut disparaître.",""],
-["Faire livrer ta voiture","Appli Scooter Bros","Frais selon la distance et l'état de la voiture.",""],
-["Améliorations spéciales","Mod Shops à clé bleue","Carte > Index > Vehicles > Mod Shops.",""],
-["Messages importants","Téléphone > Carré","L'onglet Reminders liste les messages clés et les PNJ qui attendent une réponse.",""],
-["Semer la police","Six facteurs","Apparence (casquette + bandana, à retirer après), tenue (une de rechange dans le coffre), arme visible, véhicule, vidéosurveillance (efface-la dans l'arrière-salle), partenaire (séparez-vous).",""],
-["Rester « Professional »","Profil criminel","Peu de morts, neutralisations au corps à corps (R2) et tirs dans les zones jaunes (genoux, bras). X jaune = blessé, X rouge = tué. Le profil « Irredeemable » est définitif.",""],
-["Routine de forme","Appli Fitness","Muscu = santé, cardio = endurance, activités calmes (pêche, billard) = Focus (permanent). Ne rate pas les fenêtres d'entraînement, sinon tu régresses. Barre ou shake protéiné juste après. Manger, dormir, se doucher donne des bonus temporaires.",""],
-["Sacs de butin","Braquages","2 sacs par perso, plusieurs dans un coffre, jusqu'à 8 en van ou camion, aucun à moto. En duo : Droite puis Rond pour passer un sac.",""],
-["Traceurs de voiture","WAiNK","Le traceur avancé prévient la police si tu t'éloignes trop : roule vite. Casser une vitre est rapide mais bruyant et fait baisser le prix.",""],
+["Difficulté plus douce sans perdre de trophées", "Options > Réglages > Gameplay", "Options 24 et 25 : Accessible Combat (tu encaisses moins, les ennemis plus) et Reduced Vehicle Damage.", ""],
+["Retrouver les commandes de GTA 5", "Options > Réglages > Control Scheme", "Choisis « Classic ».", ""],
+["Voler plus vite", "Mini-jeux slim jim / clé clonée / démarrage", "Cherche la zone rose avec les sticks pour accélérer l'action.", ""],
+["Trouver la prochaine mission", "Carte > Droite", "Index des missions : obligatoires en haut, optionnelles en dessous, Croix pour poser un repère.", ""],
+["Pas de voyage rapide : RydeMe", "Téléphone > RydeMe", "Pose un repère, réserve, L2 pour viser le chauffeur, maintiens Triangle pour sauter le trajet (100 $, plus si c'est loin). Changer de perso est encore plus rapide et gratuit.", ""],
+["Repères express", "Maintenir Bas", "Boutiques et missions proches sans ouvrir la carte, R3 pour lancer le GPS.", ""],
+["Garder une voiture volée", "Pay 'N' Spray", "Sélectionne Register pour changer les plaques (prix selon la valeur). Il faut des places libres ; achète garages et parkings dans l'appli Vice City Real Estate. Sans immatriculation, la voiture peut disparaître.", ""],
+["Faire livrer ta voiture", "Appli Scooter Bros", "Frais selon la distance et l'état de la voiture.", ""],
+["Améliorations spéciales", "Mod Shops à clé bleue", "Carte > Index > Vehicles > Mod Shops.", ""],
+["Messages importants", "Téléphone > Carré", "L'onglet Reminders liste les messages clés et les PNJ qui attendent une réponse.", ""],
+["Semer la police", "Six facteurs", "Apparence (casquette + bandana, à retirer après), tenue (une de rechange dans le coffre), arme visible, véhicule, vidéosurveillance (efface-la dans l'arrière-salle), partenaire (séparez-vous).", ""],
+["Rester « Professional »", "Profil criminel", "Peu de morts, neutralisations au corps à corps (R2) et tirs dans les zones jaunes (genoux, bras). X jaune = blessé, X rouge = tué. Le profil « Irredeemable » est définitif.", ""],
+["Routine de forme", "Appli Fitness", "Muscu = santé, cardio = endurance, activités calmes (pêche, billard) = Focus (permanent). Ne rate pas les fenêtres d'entraînement, sinon tu régresses. Barre ou shake protéiné juste après. Manger, dormir, se doucher donne des bonus temporaires.", ""],
+["Sacs de butin", "Braquages", "2 sacs par perso, plusieurs dans un coffre, jusqu'à 8 en van ou camion, aucun à moto. En duo : Droite puis Rond pour passer un sac.", ""],
+["Traceurs de voiture", "WAiNK", "Le traceur avancé prévient la police si tu t'éloignes trop : roule vite. Casser une vitre est rapide mais bruyant et fait baisser le prix.", ""],
 ["Le bon viseur","Ammu-Nation","Le viseur point rouge permet de passer en vue à la première personne (clic stick droit).",""]]},
 {id:"triche",n:"Codes",t:"Codes de triche",p:"Téléphone ouvert (Haut), maintiens L1 + R1 et tape la séquence. Les codes se débloquent en jouant. Attention : ils désactivent sauvegardes et trophées, fais une sauvegarde à part.",i:[
-["250 000 $","Après la fin de l'histoire","","",["↑ → ↓ ← ↑ ← ↓ →"]],
-["Focus illimité","Après la fin de l'histoire","","",["↓ ↑ ↑ ↓ ↑ ↓ ↑ ↓ ↑ →"]],
-["Gilet pare-balles","100 entraînements","","",["↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓"]],
-["Munitions infinies","25 médailles d'argent ou mieux aux stands de tir","","",["↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓"]],
-["Attack Force","Après la fin de l'histoire","","",["↓ ↑ ← ← → ↓ ↓ ↑ ↓"]],
-["Exploding Balls","20 ennemis touchés par des explosions","","",["↓ ↑ ← ← → ↓ ↓ ↑ →"]],
-["Vehicle Force","25 ennemis tués avec un véhicule","","",["↓ ↑ ← ← → ↓ ← ↑ ↓"]],
-["Hausse du niveau de recherche (heat)","Semer 25 fois 3 étoiles","","",["← ↓ → ↓ ↑ ↓ ↑"]],
-["Météo cyclique","Révéler toute la carte","","",["↓ → ↑ ↓ → ↑ →"]],
-["Filtre Dollhouse","8 h passées avec ton partenaire","","",["↓ ↓ ↑ → → ↑ ← ← ↓ →"]],
+["250 000 $", "Après la fin de l'histoire", "", "", ["↑ → ↓ ← ↑ ← ↓ →"]],
+["Focus illimité", "Après la fin de l'histoire", "", "", ["↓ ↑ ↑ ↓ ↑ ↓ ↑ ↓ ↑ →"]],
+["Gilet pare-balles", "100 entraînements", "", "", ["↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓"]],
+["Munitions infinies", "25 médailles d'argent ou mieux aux stands de tir", "", "", ["↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓"]],
+["Attack Force", "Après la fin de l'histoire", "", "", ["↓ ↑ ← ← → ↓ ↓ ↑ ↓"]],
+["Exploding Balls", "20 ennemis touchés par des explosions", "", "", ["↓ ↑ ← ← → ↓ ↓ ↑ →"]],
+["Vehicle Force", "25 ennemis tués avec un véhicule", "", "", ["↓ ↑ ← ← → ↓ ← ↑ ↓"]],
+["Hausse du niveau de recherche (heat)", "Semer 25 fois 3 étoiles", "", "", ["← ↓ → ↓ ↑ ↓ ↑"]],
+["Météo cyclique", "Révéler toute la carte", "", "", ["↓ → ↑ ↓ → ↑ →"]],
+["Filtre Dollhouse", "8 h passées avec ton partenaire", "", "", ["↓ ↓ ↑ → → ↑ ← ← ↓ →"]],
 ["Autres déblocages utiles","Code pas encore publié","Parachute : 50 sauts de 300 pieds ou plus · Pas de dégâts de chute : survivre 20 fois à 40 pieds · Nitro infini : 50 sauts de cascade · Avancer / figer l'heure : 10 / 20 montres de collection · Tank Rhino : tous les défis survie · Jet Lazer : tous les défis · Flamant gonflable : 50 flamants à cocaïne détruits.",""]]},
 {id:"cent",n:"100 %",t:"Checklist du 100 %",p:"La liste n'apparaît dans le jeu qu'après la fin de l'histoire (Pavé tactile > Progress > Stats). Le tout donne le trophée A Long Road. Plateforme estimée à 250 h et plus.",i:[
 ["Histoire de Jason et Lucia à 100 %","","",""],["100 tâches optionnelles","","",""],["39 opérations de gangs","","",""],["22 Bank Jobs","","",""],["7 Payday Loan Jobs","","",""],["34 Smash 'N' Grabs","","",""],["50 Stick Ups","","",""],["8 coffres-forts de banque","","",""],
@@ -305,49 +377,118 @@ const S=[
 ["5 sets de Kenton","","",""],["15 sets de cartes à collectionner","","Le trophée parle de 18 sets au total, 15 suffisent.",""],["100 lieux WAiNK scannés","","",""],["33 découvertes sous-marines","","",""],["30 magazines, livres et BD","","",""],["15 méditations","","Le trophée Positive Mental Attitude en demande 18 : fais-les toutes, l'animation zen finale doit se jouer.",""],
 ["100 flamants à cocaïne détruits","","",""],["2 playlists uniques","","",""],["70 styles découverts","","",""],["30 courses différentes gagnées","","",""],["30 médailles d'or en défis de course","","",""],["42 médailles d'or au stand de tir","","",""],["4 jeux vidéo joués","","",""],["5 adversaires de billard battus","","",""],["2 mini-golfs joués","","",""],["90 paniers de basket","","",""],["42 contre-la-montre en drone","","",""],["300 cascades","","",""],["70 défis","","",""],["15 Target Decks de Bret","","",""],["200 véhicules de base découverts","","",""],["50 armes standard","","",""],["100 animaux","","Les jumelles suffisent, pas besoin de chasser.",""]]},
 {id:"ultimate",n:"Ultimate",t:"Bonus Ultimate et précommande",p:"Où récupérer chaque objet. Ceux du chapitre 1 sont dans Priorités.",i:[
-["Variante Duval Signature ES9","Casier d'armes de l'Ammu-Nation","Après la mission d'achat d'arme.","ue,Chap. 1"],
-["Electric Fang Tattoo Parlor","Coral Ave, Stockyard, Vice City","Style > Tattoos, onglets bleus.","ue"],
-["Goodtime Gear","The Wonder Whale, Sunbelt Hwy, Key Lento","Mannequins à gauche de l'entrée.","ue"],
-["One-Eyed Willie's Auto Shop","SR-27, North Leonard County","Peintures et carrosserie exclusives.","ue"],
-["Butin PTT Youngin$","Southside, South Vice-Dale County","Les deux Illegal Operations près de SW 13th St et El Joven Blvd : bats le gang, prends bijoux et drogue, revends.","ue"],
-["Rideout Custom","Crosstown, Vice City","Jantes et intérieurs exclusifs.","ue"],
-["Sara's Unisex Salon","Cicada Ave, Hamlet","Coiffures Signature à partir du chapitre 2.","ue"],
-["Stock 305","NE 15th St, Stockyard","Vêtements exclusifs pour Jason et Lucia.","ue"],
-["'67 Vapid Dominator Buggy","Garage Paradise, Watson Bay","Quand le jeu te le propose ; monte dedans pour l'immatriculer.","ue,Chap. 2"],
-["Revolvers Hawk & Little Morgan","N'importe quel Ammu-Nation","Manage Weapons > Revolvers.","ue,Chap. 2"],
-["Vintage Vice City Pack","Ocean View Hotel, Vice Beach","Récupère la '55 Vapid Stanier peu après l'arrivée à Vice City : garage Shore Court, tenues, coiffures, livrées d'armes.","ue,Chap. 3"],
-["Shitzu Squalo","Atlantic Ave, Washington Beach","Amarré juste à l'est du Y Hotel, visible dans l'onglet Personal de la carte quand tu es proche.","ue,Chap. 4"],
-["'95 Grotti Cheetah","Pegassi Residences, parking B1","Notification après « Honest Abe » : entrée principale, ascenseur en face.","ue,Chap. 5"],
-["Wyman : '67 Transgressor (3 épaves, 1 500 $)", "Port Gellhorn", "La quête démarre quand tu récupères la Dominator du garage Paradise (chapitre 2) : Wyman t'écrit. Scanne les épaves avec WAiNK : mobil-home sur Tanglewood Ln (au nord de Sarena's Bargain Store) · garage derrière la maison bleue aux tournesols sur Gellhorn Ave (nord) · derrière une cabane en bois près d'une clôture cassée, pointe sud, sous Dirt Merchants. Suivi : Pavé tactile > Exploration > Find Cars for Wyman.", "new,ue,Chap. 2"],
-["Wyman : '70 Riata (3 épaves, 1 500 $)", "Southwind, Key Lento, Shoreless Keys", "Bout de Cangrejo St à Southwind, près de la station Xero · sous une maison de Sunset Dr à Key Lento, quelques maisons au sud-ouest de la Christmas House · derrière une station abandonnée d'Old Fort Rd (Shoreless Keys), au nord du Grassrivers Cafe & Deli.", "new,ue"],
-["Wyman : '64 Mamba GT (4 épaves, 1 500 $)", "Gellhorn, Ambrosia, Moreau", "Garage d'une ferme grise à l'est de Gellhorn, au nord de la prison d'État · étang à l'est des courses sur terre (Thrillbilly Mud Club) · ruelle entre l'US-35 et Lakewood Way à Ambrosia, près de la station Xero · dans l'eau parmi les morceaux du pont cassé, nord de Moreau, au nord du Buck Creek Country Store.", "new,ue"],
-["Wyman : Reynolds Kit Car (5 épaves, 1 500 $)", "Vice City, Rialto Islands, Wild Hog Point, Watson Bay, Capri", "Willie's Service Center, SW 7th Ave, Salton (force le garage) · maison à portail en bois à l'est d'un terrain vide, Casanova Island · conteneur Scoop sur la côte de Wild Hog Point, à l'ouest de Port Gellhorn · ruelle derrière Donnie's Auto Repair, à côté du Pay 'n' Spray de Watson Bay · garage au bout de l'allée d'une maison face à un chantier, nord-ouest de Capri.", "new,ue"],
+["Variante Duval Signature ES9", "Casier d'armes de l'Ammu-Nation", "Après la mission d'achat d'arme.", "ue,Chap. 1"],
+["Electric Fang Tattoo Parlor", "Coral Ave, Stockyard, Vice City", "Style > Tattoos, onglets bleus.", "ue"],
+["Goodtime Gear", "The Wonder Whale, Sunbelt Hwy, Key Lento", "Mannequins à gauche de l'entrée.", "ue"],
+["One-Eyed Willie's Auto Shop", "SR-27, North Leonard County", "Peintures et carrosserie exclusives.", "ue"],
+["Butin PTT Youngin$", "Southside, South Vice-Dale County", "Les deux Illegal Operations près de SW 13th St et El Joven Blvd : bats le gang, prends bijoux et drogue, revends.", "ue"],
+["Rideout Custom", "Crosstown, Vice City", "Jantes et intérieurs exclusifs.", "ue"],
+["Sara's Unisex Salon", "Cicada Ave, Hamlet", "Coiffures Signature à partir du chapitre 2.", "ue"],
+["Stock 305", "NE 15th St, Stockyard", "Vêtements exclusifs pour Jason et Lucia.", "ue"],
+["'67 Vapid Dominator Buggy", "Garage Paradise, Watson Bay", "Quand le jeu te le propose ; monte dedans pour l'immatriculer.", "ue,Chap. 2"],
+["Revolvers Hawk & Little Morgan", "N'importe quel Ammu-Nation", "Manage Weapons > Revolvers.", "ue,Chap. 2"],
+["Vintage Vice City Pack", "Ocean View Hotel, Vice Beach", "Récupère la '55 Vapid Stanier peu après l'arrivée à Vice City : garage Shore Court, tenues, coiffures, livrées d'armes.", "ue,Chap. 3"],
+["Shitzu Squalo", "Atlantic Ave, Washington Beach", "Amarré juste à l'est du Y Hotel, visible dans l'onglet Personal de la carte quand tu es proche.", "ue,Chap. 4"],
+["'95 Grotti Cheetah", "Pegassi Residences, parking B1", "Notification après « Honest Abe » : entrée principale, ascenseur en face.", "ue,Chap. 5"],
+["Wyman : '67 Transgressor (3 épaves, 1 500 $)", "Port Gellhorn", "La quête démarre quand tu récupères la Dominator du garage Paradise (chapitre 2) : Wyman t'écrit. Scanne les épaves avec WAiNK : mobil-home sur Tanglewood Ln (au nord de Sarena's Bargain Store) · garage derrière la maison bleue aux tournesols sur Gellhorn Ave (nord) · derrière une cabane en bois près d'une clôture cassée, pointe sud, sous Dirt Merchants. Suivi : Pavé tactile > Exploration > Find Cars for Wyman.", "ue,Chap. 2"],
+["Wyman : '70 Riata (3 épaves, 1 500 $)", "Southwind, Key Lento, Shoreless Keys", "Bout de Cangrejo St à Southwind, près de la station Xero · sous une maison de Sunset Dr à Key Lento, quelques maisons au sud-ouest de la Christmas House · derrière une station abandonnée d'Old Fort Rd (Shoreless Keys), au nord du Grassrivers Cafe & Deli.", "ue"],
+["Wyman : '64 Mamba GT (4 épaves, 1 500 $)", "Gellhorn, Ambrosia, Moreau", "Garage d'une ferme grise à l'est de Gellhorn, au nord de la prison d'État · étang à l'est des courses sur terre (Thrillbilly Mud Club) · ruelle entre l'US-35 et Lakewood Way à Ambrosia, près de la station Xero · dans l'eau parmi les morceaux du pont cassé, nord de Moreau, au nord du Buck Creek Country Store.", "ue"],
+["Wyman : Reynolds Kit Car (5 épaves, 1 500 $)", "Vice City, Rialto Islands, Wild Hog Point, Watson Bay, Capri", "Willie's Service Center, SW 7th Ave, Salton (force le garage) · maison à portail en bois à l'est d'un terrain vide, Casanova Island · conteneur Scoop sur la côte de Wild Hog Point, à l'ouest de Port Gellhorn · ruelle derrière Donnie's Auto Repair, à côté du Pay 'n' Spray de Watson Bay · garage au bout de l'allée d'une maison face à un chantier, nord-ouest de Capri.", "ue"],
 ["Wyman : '72 Deviant (1 000 $)", "Casse de Wyman, en bordure de Capri", "Aucune épave : attends son appel, paie et récupère-la. Pour toutes ses voitures, immatricule-les au Pay 'n' Spray (100 $) ou gare-les dans un garage, sinon elles repartent à la casse de Wyman.", "new,ue"]]}
 ];
 const K="leonida-v1";let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
-let cur="prio",hide=false,q="";
+let cur="prio",hide=false,q="",selZ="";
 const pin='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>';
 const lab={rat:"Ratable",com:"Communauté",ue:"Ultimate",new:"Nouveau",maj:"Mis à jour"};
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-S.forEach(s=>s.i.forEach((x,k)=>{x.id=s.id+"-"+k;x.txt=norm(x.slice(0,3).join(" ")+" "+(x[4]||[]).join(" ")+" "+(x[3]||"").split(",").map(t=>lab[t]||t).join(" "))}));
+const ICO={new:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+carte:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+prio:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+codes:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 7.5h.01M12 7.5h.01M15 7.5h.01M9 11.5h.01M12 11.5h.01M15 11.5h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01" stroke-width="2.8" stroke-linecap="round"/>',
+secrets:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+armes:'<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',
+tresors:'<path d="M4 11h16v9H4z"/><path d="M4 11a8 5.5 0 0 1 16 0"/><path d="M10 14h4v2h-4z"/>',
+argent:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
+keylento:'<path d="M11 21c0-5 .6-9 2.2-13"/><path d="M13.2 8c-2-3-6-3.2-8.2-1 3.2-.4 5.4.1 7.4 2.1M13.2 8c1-3 5-4.2 7.4-2.2-3.1 0-5.2 1-6.5 3.2M13.2 8c3.1-.2 5.4 2 5.6 5.2-2-2-4.1-3.1-5.4-3.2"/><path d="M4 21h16"/>',
+waink:'<rect x="6.5" y="2" width="11" height="20" rx="2.5"/><path d="M10 18.5h4M9 8h6v5H9z"/>',
+eggs:'<path d="M12 3c3.6 0 6.2 6 6.2 10.2a6.2 6.2 0 0 1-12.4 0C5.8 9 8.4 3 12 3z"/><path d="M6.5 12.5l2.5-1.6 3 1.8 3-1.8 2.5 1.6"/>',
+astuces:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
+triche:'<path d="M6.5 8.5h11a4.5 4.5 0 0 1 4.3 5.8l-.9 3a2 2 0 0 1-3.5.6L15 15H9l-2.4 2.9a2 2 0 0 1-3.5-.6l-.9-3a4.5 4.5 0 0 1 4.3-5.8z"/><path d="M8 10.5v4M6 12.5h4M15.5 12h.01M17.5 13.5h.01" stroke-linecap="round"/>',
+cent:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
+ultimate:'<path d="M3 8l4.2 4 4.8-7 4.8 7L21 8l-2 11H5z"/>'};
+const ico=(k,c="")=>`<svg class="ico ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">${ICO[k]||""}</svg>`;
+/* Zones de la carte schématique (comtés de Leonida) */
+const Z={lummox:{n:"Lummox",d:"Mount Kalaga, Moreau, Grayson, Millport · nord",lx:150,ly:44},
+kelly:{n:"Kelly",d:"Port Gellhorn, Manifest Canyon · nord-ouest",lx:66,ly:128},
+leonard:{n:"Leonard",d:"Waning Sands, Belville · nord-est",lx:174,ly:100},
+ambrosia:{n:"Ambrosia",d:"Lac Leonida · centre",lx:178,ly:205},
+mariana:{n:"Mariana",d:"Grassrivers, Capri, Watson Bay · sud-ouest",lx:98,ly:250},
+vicedale:{n:"Vice-Dale",d:"Vice City, Hamlet · sud-est",lx:170,ly:230},
+keys:{n:"Leonida Keys",d:"Key Lento et les îles · sud",lx:84,ly:344}};
+const KW={keys:["key lento","leonida keys","permit keys","shoeless","shoreless","abismo","bobcat","corsair key","southwind","maison de jason","chez jason","peach palm","sunset dr","dolphin dr","surfside","sunbelt","pacific dr","rusty anchor","island dreams","brian's marina","belpoint","three sheets","jason's house","chambre de jason","planque de jason","sous la maison"],
+vicedale:["vice city","vice beach","ocean beach","downtown","crosstown","little cuba","la perle","stockyard","washington","vespucci","rialto","starfish","salton","southside","hamlet","balsero","penmarch","rockridge","bayside","turtle head","centrale t.h","oceanarium","marbelle","haymarket","sunlite"],
+kelly:["port gellhorn","gellhorn","manifest canyon","emerald springs","starlet motel","wild hog","hoffman","apple orchard","red apple"],
+leonard:["belville","waning sands","bunker du president"],
+ambrosia:["ambrosia","lake leonida","lac leonida"],
+lummox:["kalaga","moreau","grayson","millport","tallaloko","hyde island","frampton","lawton"],
+mariana:["grassrivers","grass rivers","cottonmouth","pelican valley","wetman","gullet","watson bay","capri","mile zero","skeeter","north mariana"]};
+const WEAK={mariana:"mariana",kelly:"kelly county",leonard:"leonard county",lummox:"lummox",vicedale:"vice-dale"};
+const DEF={keylento:"keys",tresors:"keys"};
+function zonesOf(x,sid){const f=(t,kw)=>Object.keys(kw).filter(z=>[].concat(kw[z]).some(k=>t.includes(k)));
+const a=norm(x[1]||""),b=norm((x[1]||"")+" "+(x[2]||""));let z=f(a,KW);if(!z.length)z=f(b,KW);if(!z.length)z=f(b,WEAK);if(!z.length&&DEF[sid])z=[DEF[sid]];return z}
+const LAND="M20 14H220L222 60 214 120 206 175 200 225 192 262 176 286 150 296 124 286 104 262 88 228 70 190 50 150 32 110 22 70Z";
+const ZS={lummox:'<rect x="0" y="0" width="240" height="64"/>',kelly:'<rect x="0" y="64" width="118" height="132"/>',leonard:'<rect x="118" y="64" width="122" height="86"/>',ambrosia:'<rect x="118" y="150" width="122" height="64"/>',mariana:'<path d="M0 196H118V214H150V300H0Z"/>',vicedale:'<rect x="150" y="214" width="90" height="90"/>'};
+const KEYS=[[146,300,9,3.4,-14],[128,306,7,3,-8],[110,311,13,4.6,-4],[90,315,7,3,0],[73,316,8,3.2,4],[56,314,6,2.6,10],[41,310,5,2.4,16]];
+function mapSVG(zs,big,cnt){const on=z=>zs.includes(z);
+let s=`<svg viewBox="0 0 240 352" class="${big?"bmap":"tmap"}" role="img" aria-label="Carte schématique : ${zs.map(z=>Z[z].n).join(", ")||"Leonida"}"><rect width="240" height="352" class="sea"/>`;
+s+=Object.keys(ZS).map(z=>`<g clip-path="url(#landc)" data-z="${z}" class="zn${on(z)?" on":""}">${ZS[z]}</g>`).join("");
+s+=`<path d="${LAND}" class="coast"/>`;
+s+=`<g data-z="keys" class="zn${on("keys")?" on":""}">`+KEYS.map(k=>`<ellipse cx="${k[0]}" cy="${k[1]}" rx="${k[2]}" ry="${k[3]}" transform="rotate(${k[4]} ${k[0]} ${k[1]})"/>`).join("")+`</g>`;
+s+=`<path d="M88 40l12-18 12 18M104 40l9-13 9 13" class="mt"/><ellipse cx="166" cy="180" rx="15" ry="10" class="lake"/><g class="city"><rect x="186" y="244" width="5" height="10"/><rect x="192" y="240" width="4" height="14"/><rect x="181" y="248" width="4" height="6"/></g><circle cx="60" cy="150" r="4" class="town"/><path d="M118 266h14M124 273h14M126 280h12" class="marsh"/>`;
+if(big)s+=Object.keys(Z).map(z=>`<text x="${Z[z].lx}" y="${Z[z].ly}" class="zl${on(z)?" on":""}">${Z[z].n}${cnt?" · "+(cnt[z]||0):""}</text>`).join("")+`<text x="196" y="266" class="pl">Vice City</text><text x="44" y="144" class="pl">Port Gellhorn</text><text x="112" y="327" class="pl">Key Lento</text>`;
+if(!big)zs.forEach(z=>{s+=`<g class="pin" transform="translate(${Z[z].lx-26} ${(z==="keys"?308:Z[z].ly)-48}) scale(2.2)"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6"/></g>`});
+return s+"</svg>"}
+S.forEach(s=>s.i.forEach((x,k)=>{x.id=s.id+"-"+k;x.sid=s.id;x.z=zonesOf(x,s.id);x.txt=norm(x.slice(0,3).join(" ")+" "+(x[4]||[]).join(" ")+" "+(x[3]||"").split(",").map(t=>lab[t]||t).join(" ")+" "+x.z.map(z=>Z[z].n).join(" "))}));
 const all=S.flatMap(s=>s.i);const isNew=x=>/(^|,)(new|maj)(,|$)/.test(x[3]||"");const news=all.filter(isNew);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const desc=t=>!t?"":t.includes(" · ")?`<ul class="d">${t.split(" · ").map(l=>`<li>${l}</li>`).join("")}</ul>`:`<p class="d">${t}</p>`;
 const card=x=>{const tg=(x[3]||"").split(",").filter(Boolean).map(t=>`<span class="tag ${lab[t]?t:""}">${lab[t]||t}</span>`).join("");
-return `<article class="it${st[x.id]?" ok":""}" data-id="${x.id}"><button class="ck" aria-pressed="${!!st[x.id]}" aria-label="Marquer comme fait : ${x[0].replace(/"/g,"")}">${tick}</button><div><h3>${x[0]}</h3>${x[1]?`<div class="w">${pin}<span>${x[1]}</span></div>`:""}${x[4]?`<div class="code">${x[4][0]}</div>`:""}${x[2]?`<p class="d">${x[2]}</p>`:""}${tg?`<div class="tags">${tg}</div>`:""}</div></article>`};
+const mm=x.z.length?`<button class="mm" data-m="${x.id}" aria-label="Voir sur la carte : ${x.z.map(z=>Z[z].n).join(", ")}">${mapSVG(x.z,false)}<span>${x.z.length>1?x.z.length+" zones":Z[x.z[0]].n}</span></button>`:"";
+return `<article class="it${st[x.id]?" ok":""}${mm?" hm":""}" data-id="${x.id}"><button class="ck" aria-pressed="${!!st[x.id]}" aria-label="Marquer comme fait : ${x[0].replace(/"/g,"")}">${tick}</button><div><h3>${x[0]}</h3>${x[1]?`<div class="w">${pin}<span>${x[1]}</span></div>`:""}${x[4]?`<div class="codes">${x[4].map(c=>`<span class="code">${c}</span>`).join("")}</div>`:""}${desc(x[2])}${tg?`<div class="tags">${tg}</div>`:""}</div>${mm}</article>`};
 const done=a=>a.filter(x=>st[x.id]).length;
-function chips(){document.getElementById("chips").innerHTML=`<button class="chip" data-s="new" aria-current="${cur==="new"&&!q}">Nouveautés<small>${done(news)}/${news.length}</small></button>`+S.map(s=>`<button class="chip" data-s="${s.id}" aria-current="${s.id===cur&&!q}">${s.n}<small>${done(s.i)}/${s.i.length}</small></button>`).join("")}
+const isSec=id=>S.some(s=>s.id===id);
+function chips(){const c=(id,n,a,b)=>`<button class="chip" data-s="${id}" aria-current="${cur===id&&!q}">${ico(id)}${n}${a!=null?`<small>${a}/${b}</small>`:""}</button>`;
+document.getElementById("chips").innerHTML=c("new","Nouveautés",done(news),news.length)+c("carte","Carte")+S.map(s=>c(s.id,s.n,done(s.i),s.i.length)).join("")}
 function head(){const d=done(all),p=Math.round(d/all.length*100);document.getElementById("pct").textContent=p+" %";document.getElementById("cnt").textContent=d+" / "+all.length+" repérés";document.getElementById("gbar").style.width=p+"%"}
+const sh=(k,t,p,extra="")=>`<div class="sh">${ico(k,"big")}<div><h2>${t}</h2><p>${p}</p>${extra}</div></div>`;
+function grouped(f){const vis=a=>a.filter(x=>!(hide&&st[x.id]));let g="",n=0;S.forEach(s=>{const r=vis(s.i.filter(f));if(r.length){n+=r.length;g+=`<div class="grp">${ico(s.id)}${s.t} · ${r.length}</div>`+r.map(card).join("")}});return[g,n]}
 function render(){const m=document.getElementById("main");const vis=a=>a.filter(x=>!(hide&&st[x.id]));
-if(q){const w=norm(q).split(/\s+/).filter(Boolean);let h="",n=0;S.forEach(s=>{const r=vis(s.i.filter(x=>w.every(t=>x.txt.includes(t))));if(r.length){n+=r.length;h+=`<div class="grp">${s.t} · ${r.length}</div>`+r.map(card).join("")}});
-m.innerHTML=`<div class="sh"><h2>Résultats</h2><p>${n} fiche${n>1?"s":""} pour « ${q.replace(/[&<>"']/g,"")} »</p></div>`+(h||`<p class="empty">Rien trouvé. Essaie un nom de lieu ou de comté.</p>`)}
-else if(cur==="new"){let g="";S.forEach(s=>{const r=vis(s.i.filter(isNew));if(r.length)g+=`<div class="grp">${s.t} · ${r.length}</div>`+r.map(card).join("")});m.innerHTML=`<div class="sh"><h2>Nouveautés du 25 novembre</h2><p>${news.length} fiches ajoutées ou complétées depuis la première version : portail vers le Vice City de 2002, clown du Haymarket, radio secrète, armes uniques, planques à cash…</p></div>`+(g||`<p class="empty">Tout est fait ici. Bien joué.</p>`)}
-else{const s=S.find(z=>z.id===cur),d=done(s.i),r=vis(s.i);m.innerHTML=`<div class="sh"><h2>${s.t}</h2><p>${s.p}</p><div class="bar"><i style="width:${Math.round(d/s.i.length*100)}%"></i></div><div class="meta">${d} sur ${s.i.length} faits</div></div>`+(r.length?r.map(card).join(""):`<p class="empty">Tout est fait ici. Bien joué.</p>`)}
+if(q){const w=norm(q).split(/\s+/).filter(Boolean);const[h,n]=grouped(x=>w.every(t=>x.txt.includes(t)));
+m.innerHTML=`<div class="sh"><div><h2>Résultats</h2><p>${n} fiche${n>1?"s":""} pour « ${esc(q)} »</p></div></div>`+(h||`<p class="empty">Rien trouvé. Essaie un nom de lieu, de comté ou un code.</p>`)}
+else if(cur==="new"){const[g]=grouped(isNew);m.innerHTML=sh("new","Nouveautés du 1er décembre",`${news.length} fiches ajoutées ou complétées : énigmes à codes, bunker du président, combat contre Satan, Final Flush, garages secrets… Chaque fiche a maintenant sa mini-carte : touche-la pour l'agrandir.`)+(g||`<p class="empty">Tout est fait ici. Bien joué.</p>`)}
+else if(cur==="carte"){const cnt={};all.forEach(x=>x.z.forEach(z=>cnt[z]=(cnt[z]||0)+1));
+const zb=Object.keys(Z).map(z=>`<button class="zb" data-z="${z}" aria-pressed="${selZ===z}"><b>${Z[z].n}</b><span>${Z[z].d}</span><small>${done(all.filter(x=>x.z.includes(z)))}/${cnt[z]||0}</small></button>`).join("");
+const[g,n]=selZ?grouped(x=>x.z.includes(selZ)):["",0];
+m.innerHTML=sh("carte","Carte de Leonida","Touche une zone pour voir tout ce qu'il y a à faire dedans.")+`<div class="bigwrap">${mapSVG(selZ?[selZ]:[],true,cnt)}</div><p class="note">Carte schématique faite pour l'appli, pas la carte du jeu : elle montre le comté à viser. Le lieu exact est dans chaque fiche.</p><div class="zbs">${zb}</div>`+(selZ?`<div class="grp big">${Z[selZ].n} · ${n} fiche${n>1?"s":""}</div>`+g:"")}
+else{const s=S.find(z=>z.id===cur),d=done(s.i),r=vis(s.i);m.innerHTML=sh(s.id,s.t,s.p,`<div class="bar"><i style="width:${Math.round(d/s.i.length*100)}%"></i></div><div class="meta">${d} sur ${s.i.length} faits</div>`)+(r.length?r.map(card).join(""):`<p class="empty">Tout est fait ici. Bien joué.</p>`)}
 chips();head()}
-document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.s;q="";document.getElementById("q").value="";try{localStorage.setItem(K+"-tab",cur)}catch(e){}render();window.scrollTo({top:document.querySelector(".top").offsetTop,behavior:"smooth"})});
-document.getElementById("main").addEventListener("click",e=>{const b=e.target.closest(".ck");if(!b)return;const id=b.closest(".it").dataset.id;st[id]=!st[id];if(!st[id])delete st[id];save();
+const sheet=document.getElementById("sheet");let lastF=null;
+function openSheet(id){const x=all.find(y=>y.id===id);if(!x)return;lastF=document.activeElement;
+sheet.querySelector(".sbody").innerHTML=`<h3>${x[0]}</h3>${x[1]?`<div class="w">${pin}<span>${x[1]}</span></div>`:""}<div class="bigwrap">${mapSVG(x.z,true)}</div><ul class="zl2">${x.z.map(z=>`<li><b>${Z[z].n}</b> — ${Z[z].d}</li>`).join("")}</ul><p class="note">Carte schématique : elle indique le comté, pas le point exact.</p>`;
+sheet.hidden=false;sheet.querySelector(".x").focus()}
+function closeSheet(){sheet.hidden=true;if(lastF)lastF.focus()}
+sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest(".x"))closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet()});
+const goTop=()=>window.scrollTo({top:document.querySelector(".top").offsetTop,behavior:"smooth"});
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.s;q="";document.getElementById("q").value="";try{localStorage.setItem(K+"-tab",cur)}catch(e){}render();goTop()});
+document.getElementById("main").addEventListener("click",e=>{
+const mmb=e.target.closest(".mm");if(mmb){openSheet(mmb.dataset.m);return}
+const zz=e.target.closest(".zb,.bmap [data-z]");if(zz&&cur==="carte"&&!q){selZ=selZ===zz.dataset.z?"":zz.dataset.z;render();const t=document.querySelector(".grp.big");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return}
+const b=e.target.closest(".ck");if(!b)return;const id=b.closest(".it").dataset.id;st[id]=!st[id];if(!st[id])delete st[id];save();
 const el=b.closest(".it");if(hide&&st[id]){render();return}el.classList.toggle("ok",!!st[id]);b.setAttribute("aria-pressed",!!st[id]);
-if(!q&&cur!=="new"){const s=S.find(z=>z.id===cur),d=done(s.i);document.querySelector(".sh .bar i").style.width=Math.round(d/s.i.length*100)+"%";document.querySelector(".sh .meta").textContent=d+" sur "+s.i.length+" faits"}chips();head()});
+if(!q&&isSec(cur)){const s=S.find(z=>z.id===cur),d=done(s.i);document.querySelector(".sh .bar i").style.width=Math.round(d/s.i.length*100)+"%";document.querySelector(".sh .meta").textContent=d+" sur "+s.i.length+" faits"}chips();head()});
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();render()});
 document.getElementById("hide").addEventListener("click",e=>{hide=!hide;e.currentTarget.setAttribute("aria-pressed",hide);render()});
 const rb=document.getElementById("reset");
@@ -355,9 +496,9 @@ rb.addEventListener("click",e=>{const id=e.target.id;
 if(id==="rs")rb.innerHTML='<span>Tout décocher, vraiment ?</span><button class="tg" id="rsy">Oui, tout effacer</button><button class="tg" id="rsn">Annuler</button>';
 if(id==="rsy"){st={};save();render()}
 if(id==="rsy"||id==="rsn")rb.innerHTML='<button class="tg" id="rs">Tout décocher</button>'});
-try{const t=localStorage.getItem(K+"-tab");if(t&&(t==="new"||S.some(s=>s.id===t)))cur=t;if(localStorage.getItem(K+"-maj")!=="2511"){cur="new";localStorage.setItem(K+"-maj","2511")}}catch(e){}
-document.getElementById("updb").textContent="Mis à jour le 25 nov. · "+news.length+" nouveautés";
-document.getElementById("updb").addEventListener("click",()=>{cur="new";q="";document.getElementById("q").value="";render();window.scrollTo({top:document.querySelector(".top").offsetTop,behavior:"smooth"})});
+try{const t=localStorage.getItem(K+"-tab");if(t&&(t==="new"||t==="carte"||isSec(t)))cur=t;if(localStorage.getItem(K+"-maj")!=="0112"){cur="new";localStorage.setItem(K+"-maj","0112")}}catch(e){}
+document.getElementById("updb").textContent="Mis à jour le 1er déc. · "+news.length+" nouveautés";
+document.getElementById("updb").addEventListener("click",()=>{cur="new";q="";document.getElementById("q").value="";render();goTop()});
 render();
 }
 </script>
